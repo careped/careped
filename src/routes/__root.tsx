@@ -85,13 +85,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Instrumento digital para coleta de dados de enfermagem em pediatria — preenchimento rápido com respostas padrão configuráveis.",
       },
-      { property: "og:title", content: "Pediatria — Coleta de Dados" },
+      { property: "og:title", content: "Pediatria — Coleta de Dados de Enfermagem" },
       {
         property: "og:description",
         content:
           "Ficha de avaliação de enfermagem pediátrica, rápida e bonita, com respostas padrão por enfermeiro.",
       },
       { property: "og:type", content: "website" },
+      { name: "twitter:title", content: "Pediatria — Coleta de Dados de Enfermagem" },
+      { name: "description", content: "Patient Forms Plus digitizes patient intake forms, saving responses to patient profiles." },
+      { property: "og:description", content: "Patient Forms Plus digitizes patient intake forms, saving responses to patient profiles." },
+      { name: "twitter:description", content: "Patient Forms Plus digitizes patient intake forms, saving responses to patient profiles." },
+      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4b4ef4b1-2ce4-474f-a106-0b84e73e77ed/id-preview-e329aeb6--f82b8f5d-19f8-4d1d-bc09-674b9bd3528c.Vendor.app-1782693150665.png" },
+      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4b4ef4b1-2ce4-474f-a106-0b84e73e77ed/id-preview-e329aeb6--f82b8f5d-19f8-4d1d-bc09-674b9bd3528c.Vendor.app-1782693150665.png" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
