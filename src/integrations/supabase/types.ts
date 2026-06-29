@@ -14,7 +14,63 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      patients: {
+        Row: {
+          bed: string | null
+          birth_date: string | null
+          created_at: string
+          data: Json
+          id: string
+          medical_record_no: string | null
+          name: string
+          sex: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          bed?: string | null
+          birth_date?: string | null
+          created_at?: string
+          data?: Json
+          id?: string
+          medical_record_no?: string | null
+          name: string
+          sex?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          bed?: string | null
+          birth_date?: string | null
+          created_at?: string
+          data?: Json
+          id?: string
+          medical_record_no?: string | null
+          name?: string
+          sex?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_defaults: {
+        Row: {
+          data: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          data?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          data?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
