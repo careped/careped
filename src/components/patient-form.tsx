@@ -18,7 +18,10 @@ interface Props {
   defaults?: FormData;
   showDefaultHints?: boolean;
   sections?: FormSection[];
+  variant?: "accordion" | "plain";
 }
+
+export const ALL_FORM_SECTIONS = FORM_SECTIONS;
 
 const widthClass: Record<NonNullable<FormField["width"]>, string> = {
   full: "col-span-12",
