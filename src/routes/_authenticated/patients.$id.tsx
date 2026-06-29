@@ -51,15 +51,17 @@ function PatientEditor() {
     if (saveTimer.current) clearTimeout(saveTimer.current);
     setSaving("saving");
     saveTimer.current = setTimeout(async () => {
-      const update: Record<string, unknown> = {
-        data,
-        name: (data.nome as string) || "Sem nome",
-        bed: (data.leito as string) || null,
-        medical_record_no: (data.prontuario as string) || null,
-        birth_date: (data.data_nasc as string) || null,
-        sex: (data.sexo as string) || null,
-      };
-      const { error } = await supabase.from("patients").update(update).eq("id", id);
+      const { error } = await supabase
+        .from("patients")
+        .update({
+          data: data as never,
+          name: (data.nome as string) || "Sem nome",
+          bed: (data.leito as string) || null,
+          medical_record_no: (data.prontuario as string) || null,
+          birth_date: (data.data_nasc as string) || null,
+          sex: (data.sexo as string) || null,
+        })
+        .eq("id", id);
       if (error) {
         toast.error(error.message);
         setSaving("idle");
