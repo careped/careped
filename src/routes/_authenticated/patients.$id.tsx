@@ -1,15 +1,28 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, Check, Loader2, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Loader2, Sparkles, List } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { PatientForm } from "@/components/patient-form";
-import { emptyFormData, type FormData } from "@/lib/form-schema";
+import { emptyFormData, FORM_SECTIONS, type FormData } from "@/lib/form-schema";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 
 export const Route = createFileRoute("/_authenticated/patients/$id")({
   component: PatientEditor,
 });
+
+function isFilled(v: unknown) {
+  if (Array.isArray(v)) return v.length > 0;
+  return v !== undefined && v !== null && v !== "";
+}
 
 function PatientEditor() {
   const { id } = Route.useParams();
@@ -18,6 +31,8 @@ function PatientEditor() {
   const [defaults, setDefaults] = useState<FormData>(emptyFormData());
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState<"idle" | "saving" | "saved">("idle");
+  const [step, setStep] = useState(0);
+  const [navOpen, setNavOpen] = useState(false);
   const initialLoadRef = useRef(true);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -33,7 +48,6 @@ function PatientEditor() {
         ...((dRes.data?.data as FormData) ?? {}),
         ...((pRes.data?.data as FormData) ?? {}),
       };
-      // Ensure top-level name reflects the patient row
       if (pRes.data?.name && !merged.nome) merged.nome = pRes.data.name;
       setDefaults({ ...emptyFormData(), ...((dRes.data?.data as FormData) ?? {}) });
       setData(merged);
@@ -41,7 +55,6 @@ function PatientEditor() {
     })();
   }, [id]);
 
-  // Auto-save debounced
   useEffect(() => {
     if (loading) return;
     if (initialLoadRef.current) {
@@ -75,6 +88,17 @@ function PatientEditor() {
     };
   }, [data, id, loading]);
 
+  const sectionFilled = useMemo(
+    () =>
+      FORM_SECTIONS.map((s) => s.fields.some((f) => isFilled(data[f.key]))),
+    [data],
+  );
+
+  const total = FORM_SECTIONS.length;
+  const current = FORM_SECTIONS[step];
+  const progress = Math.round(((step + 1) / total) * 100);
+  const isLast = step === total - 1;
+
   const applyDefaults = () => {
     const next = { ...data };
     let count = 0;
@@ -90,10 +114,13 @@ function PatientEditor() {
     toast.success(count > 0 ? `${count} campos preenchidos` : "Nada a preencher");
   };
 
-  const patientLabel = useMemo(
-    () => (data.nome as string) || "Novo paciente",
-    [data.nome],
-  );
+  const goto = (i: number) => {
+    setStep(Math.max(0, Math.min(total - 1, i)));
+    setNavOpen(false);
+    if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const patientLabel = (data.nome as string) || "Novo paciente";
 
   if (loading) {
     return (
@@ -104,8 +131,9 @@ function PatientEditor() {
   }
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
-      <div className="mb-6 flex items-center justify-between gap-3">
+    <main className="mx-auto max-w-3xl px-4 pb-32 pt-6">
+      {/* Top bar */}
+      <div className="mb-4 flex items-center justify-between gap-3">
         <Link
           to="/patients"
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
@@ -115,28 +143,124 @@ function PatientEditor() {
         <SaveBadge state={saving} />
       </div>
 
-      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="text-xs uppercase tracking-wider text-muted-foreground">Ficha de enfermagem</p>
-          <h1 className="font-display text-3xl text-primary">{patientLabel}</h1>
+      {/* Header */}
+      <div className="mb-5 flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-xs uppercase tracking-wider text-muted-foreground">Ficha</p>
+          <h1 className="truncate font-display text-2xl text-primary sm:text-3xl">
+            {patientLabel}
+          </h1>
         </div>
-        <Button variant="outline" onClick={applyDefaults} className="rounded-full">
-          <Sparkles className="h-4 w-4" />
-          Aplicar padrões
+        <Button variant="outline" size="sm" onClick={applyDefaults} className="rounded-full shrink-0">
+          <Sparkles className="h-3.5 w-3.5" />
+          <span className="hidden sm:inline">Aplicar padrões</span>
         </Button>
       </div>
 
-      <PatientForm
-        value={data}
-        onChange={setData}
-        defaults={defaults}
-        showDefaultHints
-      />
+      {/* Progress */}
+      <div className="mb-6">
+        <div className="mb-2 flex items-center justify-between text-xs text-muted-foreground">
+          <span>
+            Etapa {step + 1} de {total}
+          </span>
+          <Sheet open={navOpen} onOpenChange={setNavOpen}>
+            <SheetTrigger asChild>
+              <button className="inline-flex items-center gap-1 text-brand hover:underline">
+                <List className="h-3.5 w-3.5" />
+                Todas as seções
+              </button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-[88vw] sm:w-[420px] overflow-y-auto">
+              <SheetHeader>
+                <SheetTitle>Seções</SheetTitle>
+              </SheetHeader>
+              <div className="mt-4 space-y-1">
+                {FORM_SECTIONS.map((s, i) => (
+                  <button
+                    key={s.id}
+                    onClick={() => goto(i)}
+                    className={cn(
+                      "flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition",
+                      i === step
+                        ? "bg-brand-soft text-primary"
+                        : "hover:bg-muted",
+                    )}
+                  >
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span
+                        className={cn(
+                          "grid h-6 w-6 shrink-0 place-items-center rounded-full text-[11px] font-medium",
+                          sectionFilled[i]
+                            ? "bg-brand text-primary-foreground"
+                            : "bg-muted text-muted-foreground",
+                        )}
+                      >
+                        {sectionFilled[i] ? <Check className="h-3 w-3" /> : i + 1}
+                      </span>
+                      <span className="truncate">{s.title}</span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted">
+          <div
+            className="h-full rounded-full bg-brand transition-all duration-300"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
+      </div>
 
-      <div className="mt-8 flex justify-end">
-        <Button onClick={() => navigate({ to: "/patients" })} className="rounded-full">
-          <Check className="h-4 w-4" /> Concluir
-        </Button>
+      {/* Current section card */}
+      <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
+        <header className="mb-5">
+          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
+            {current.id}
+          </p>
+          <h2 className="font-display text-xl text-primary sm:text-2xl">
+            {current.title}
+          </h2>
+          {current.subtitle ? (
+            <p className="mt-1 text-sm text-muted-foreground">{current.subtitle}</p>
+          ) : null}
+        </header>
+
+        <PatientForm
+          value={data}
+          onChange={setData}
+          defaults={defaults}
+          showDefaultHints
+          sections={[current]}
+          variant="plain"
+        />
+      </section>
+
+      {/* Mobile-friendly sticky nav */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
+          <Button
+            variant="ghost"
+            onClick={() => goto(step - 1)}
+            disabled={step === 0}
+            className="rounded-full"
+          >
+            <ArrowLeft className="h-4 w-4" /> Anterior
+          </Button>
+          <div className="hidden text-xs text-muted-foreground sm:block">
+            {current.title}
+          </div>
+          {isLast ? (
+            <Button onClick={() => navigate({ to: "/patients" })} className="rounded-full">
+              <Check className="h-4 w-4" /> Concluir
+            </Button>
+          ) : (
+            <Button onClick={() => goto(step + 1)} className="rounded-full">
+              Próximo <ArrowRight className="h-4 w-4" />
+            </Button>
+          )}
+        </div>
       </div>
     </main>
   );
