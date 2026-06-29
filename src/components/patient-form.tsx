@@ -18,7 +18,10 @@ interface Props {
   defaults?: FormData;
   showDefaultHints?: boolean;
   sections?: FormSection[];
+  variant?: "accordion" | "plain";
 }
+
+export const ALL_FORM_SECTIONS = FORM_SECTIONS;
 
 const widthClass: Record<NonNullable<FormField["width"]>, string> = {
   full: "col-span-12",
@@ -32,6 +35,7 @@ export function PatientForm({
   defaults,
   showDefaultHints,
   sections = FORM_SECTIONS,
+  variant = "accordion",
 }: Props) {
   const allIds = useMemo(() => sections.map((s) => s.id), [sections]);
 
@@ -150,6 +154,18 @@ export function PatientForm({
 
     return null;
   };
+
+  if (variant === "plain") {
+    return (
+      <div className="space-y-6">
+        {sections.map((s) => (
+          <div key={s.id} className="grid grid-cols-12 gap-4">
+            {s.fields.map(renderField)}
+          </div>
+        ))}
+      </div>
+    );
+  }
 
   return (
     <Accordion type="multiple" defaultValue={allIds} className="space-y-3">
