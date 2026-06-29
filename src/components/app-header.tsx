@@ -29,7 +29,7 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
-        <Link to="/" className="flex items-center gap-2">
+        <Link to="/patients" className="flex items-center gap-2">
           <div className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
             <Activity className="h-4 w-4" />
           </div>
@@ -37,7 +37,7 @@ export function AppHeader() {
         </Link>
 
         <nav className="flex items-center gap-1.5">
-          {navItem("/", "Pacientes", Users)}
+          {navItem("/patients", "Pacientes", Users)}
           {navItem("/settings", "Padrões", Settings)}
         </nav>
 
