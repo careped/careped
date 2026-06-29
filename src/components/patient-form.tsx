@@ -155,6 +155,18 @@ export function PatientForm({
     return null;
   };
 
+  if (variant === "plain") {
+    return (
+      <div className="space-y-6">
+        {sections.map((s) => (
+          <div key={s.id} className="grid grid-cols-12 gap-4">
+            {s.fields.map(renderField)}
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <Accordion type="multiple" defaultValue={allIds} className="space-y-3">
       {sections.map((s) => (
