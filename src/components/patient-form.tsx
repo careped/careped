@@ -35,6 +35,7 @@ export function PatientForm({
   defaults,
   showDefaultHints,
   sections = FORM_SECTIONS,
+  variant = "accordion",
 }: Props) {
   const allIds = useMemo(() => sections.map((s) => s.id), [sections]);
 
