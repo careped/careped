@@ -96,7 +96,7 @@ function SettingsPage() {
         </div>
       </div>
 
-      <PatientForm value={data} onChange={setData} />
+      <PatientForm value={data} onChange={setData} sections={DEFAULTABLE_SECTIONS} />
     </main>
   );
 }
