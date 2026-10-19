@@ -1,13 +1,18 @@
 // Form schema for "Instrumento de Coleta de Dados — Pediatria"
 // Maps every question in the PDF to a structured field definition.
 
+import type { ScaleValue } from "@/lib/scales";
+import type { CarePlanSet } from "@/lib/careplan";
+
 export type FieldType =
   | "text"
   | "textarea"
   | "number"
   | "date"
   | "radio"
-  | "chips"; // multi-select pills
+  | "chips" // multi-select pills
+  | "scale" // interactive scored clinical scale
+  | "careplan"; // repeatable diagnosis + interventions sets
 
 export interface FormField {
   key: string;
@@ -17,6 +22,7 @@ export interface FormField {
   placeholder?: string;
   suffix?: string;
   width?: "full" | "half" | "third";
+  scaleId?: string;
 }
 
 export interface FormSection {
