@@ -1,6 +1,10 @@
 import { useMemo } from "react";
-import type { FormData, FormField, FormSection } from "@/lib/form-schema";
+import type { FormData, FormField, FormSection, FormValue } from "@/lib/form-schema";
 import { FORM_SECTIONS } from "@/lib/form-schema";
+import { getScale, type ScaleValue } from "@/lib/scales";
+import type { CarePlanSet } from "@/lib/careplan";
+import { ScaleField } from "@/components/scale-field";
+import { CarePlanField } from "@/components/careplan-field";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -39,13 +43,15 @@ export function PatientForm({
 }: Props) {
   const allIds = useMemo(() => sections.map((s) => s.id), [sections]);
 
-  const update = (key: string, v: string | string[]) =>
+  const update = (key: string, v: FormValue) =>
     onChange({ ...value, [key]: v });
 
   const renderField = (f: FormField) => {
     const v = value[f.key];
     const w = widthClass[f.width ?? "full"];
+    const simpleType = f.type !== "scale" && f.type !== "careplan";
     const defaultHint =
+      simpleType &&
       showDefaultHints && defaults && defaults[f.key] &&
       (Array.isArray(defaults[f.key])
         ? (defaults[f.key] as string[]).length > 0
@@ -148,6 +154,31 @@ export function PatientForm({
               );
             })}
           </div>
+        </div>
+      );
+    }
+
+    if (f.type === "scale") {
+      const scale = f.scaleId ? getScale(f.scaleId) : undefined;
+      if (!scale) return null;
+      return (
+        <div key={f.key} className="col-span-12">
+          <ScaleField
+            scale={scale}
+            value={(v as ScaleValue) ?? {}}
+            onChange={(next) => update(f.key, next)}
+          />
+        </div>
+      );
+    }
+
+    if (f.type === "careplan") {
+      return (
+        <div key={f.key} className="col-span-12">
+          <CarePlanField
+            value={(v as CarePlanSet[]) ?? []}
+            onChange={(next) => update(f.key, next)}
+          />
         </div>
       );
     }
