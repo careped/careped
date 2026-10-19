@@ -1,6 +1,10 @@
 import { useMemo } from "react";
-import type { FormData, FormField, FormSection } from "@/lib/form-schema";
+import type { FormData, FormField, FormSection, FormValue } from "@/lib/form-schema";
 import { FORM_SECTIONS } from "@/lib/form-schema";
+import { getScale, type ScaleValue } from "@/lib/scales";
+import type { CarePlanSet } from "@/lib/careplan";
+import { ScaleField } from "@/components/scale-field";
+import { CarePlanField } from "@/components/careplan-field";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
