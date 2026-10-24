@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Loader2, Sparkles, List } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, Loader2, Sparkles, List } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { PatientForm } from "@/components/patient-form";
 import { emptyFormData, FORM_SECTIONS, type FormData } from "@/lib/form-schema";
+import { buildEvolution } from "@/lib/careplan";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -99,6 +100,30 @@ function PatientEditor() {
   const current = FORM_SECTIONS[step];
   const progress = Math.round(((step + 1) / total) * 100);
   const isLast = step === total - 1;
+
+  const isEvolution = current.id === "evolucao";
+  const evolutionText = useMemo(() => buildEvolution(data), [data]);
+
+  const generateEvolution = () => {
+    const existing = (data.evolucao_gerada as string) || "";
+    if (
+      existing &&
+      !window.confirm("Substituir o texto atual pela evolução gerada?")
+    )
+      return;
+    setData({ ...data, evolucao_gerada: evolutionText });
+    toast.success("Evolução gerada — ajuste à vontade");
+  };
+
+  const copyEvolution = async () => {
+    const text = (data.evolucao_gerada as string) || evolutionText;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success("Evolução copiada");
+    } catch {
+      toast.error("Não foi possível copiar");
+    }
+  };
 
   const applyDefaults = () => {
     const next = { ...data };
@@ -225,6 +250,25 @@ function PatientEditor() {
           </h2>
           {current.subtitle ? (
             <p className="mt-1 text-sm text-muted-foreground">{current.subtitle}</p>
+          ) : null}
+          {isEvolution ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button
+                size="sm"
+                onClick={generateEvolution}
+                className="rounded-full"
+              >
+                <Sparkles className="h-3.5 w-3.5" /> Gerar evolução
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={copyEvolution}
+                className="rounded-full"
+              >
+                <Copy className="h-3.5 w-3.5" /> Copiar evolução
+              </Button>
+            </div>
           ) : null}
         </header>
 

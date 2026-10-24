@@ -1,5 +1,5 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Activity, LogOut, Settings, Users } from "lucide-react";
+import { Activity, Calculator, LogOut, Settings, Users } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -38,6 +38,7 @@ export function AppHeader() {
 
         <nav className="flex items-center gap-1.5">
           {navItem("/patients", "Pacientes", Users)}
+          {navItem("/tools", "Calculadoras", Calculator)}
           {navItem("/settings", "Padrões", Settings)}
         </nav>
 
