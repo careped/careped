@@ -245,12 +245,22 @@ function PatientEditor() {
           {current.subtitle ? (
             <p className="mt-1 text-sm text-muted-foreground">{current.subtitle}</p>
           ) : null}
+          {isEvolution ? (
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={copyEvolution}
+              className="mt-3 rounded-full"
+            >
+              <Copy className="h-3.5 w-3.5" /> Copiar evolução
+            </Button>
+          ) : null}
         </header>
 
         <PatientForm
           value={data}
           onChange={setData}
-          defaults={defaults}
+          defaults={effectiveDefaults}
           showDefaultHints
           sections={[current]}
           variant="plain"
