@@ -1,10 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Loader2, Sparkles, List } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, Loader2, Sparkles, List } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { PatientForm } from "@/components/patient-form";
 import { emptyFormData, FORM_SECTIONS, type FormData } from "@/lib/form-schema";
+import { buildEvolution } from "@/lib/careplan";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
