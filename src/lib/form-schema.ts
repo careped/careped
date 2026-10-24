@@ -563,11 +563,18 @@ export const FORM_SECTIONS: FormSection[] = [
     ],
   },
   {
+    id: "evolucao",
+    title: "Evolução",
+    subtitle: "Texto montado automaticamente a partir do que você preencheu — ajuste à vontade",
+    fields: [
+      { key: "evolucao_gerada", label: "Evolução de enfermagem", type: "textarea", width: "full" },
+    ],
+  },
+  {
     id: "extras",
-    title: "Anotações, evolução e plano",
+    title: "Anotações e assinatura",
     fields: [
       { key: "anotacoes_extras", label: "Anotações extras", type: "textarea", width: "full" },
-      { key: "evolucao", label: "Evolução de enfermagem", type: "textarea", width: "full" },
       { key: "diagnosticos_nanda", label: "Diagnósticos (NANDA-I)", type: "textarea", width: "full" },
       { key: "resultados_noc", label: "Resultados (NOC)", type: "textarea", width: "full" },
       { key: "intervencoes_nic", label: "Intervenções (NIC)", type: "textarea", width: "full" },
