@@ -101,6 +101,24 @@ function PatientEditor() {
   const progress = Math.round(((step + 1) / total) * 100);
   const isLast = step === total - 1;
 
+  const isEvolution = current.id === "evolucao";
+  const evolutionText = useMemo(() => buildEvolution(data), [data]);
+  const effectiveDefaults = useMemo(
+    () =>
+      isEvolution ? { ...defaults, evolucao_gerada: evolutionText } : defaults,
+    [defaults, evolutionText, isEvolution],
+  );
+
+  const copyEvolution = async () => {
+    const text = (data.evolucao_gerada as string) || evolutionText;
+    try {
+      await navigator.clipboard.writeText(text);
+      toast.success("Evolução copiada");
+    } catch {
+      toast.error("Não foi possível copiar");
+    }
+  };
+
   const applyDefaults = () => {
     const next = { ...data };
     let count = 0;
