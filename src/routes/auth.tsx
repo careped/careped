@@ -74,7 +74,7 @@ function AuthPage() {
             <Activity className="h-5 w-5" />
           </div>
           <div>
-            <p className="font-display text-2xl leading-tight text-primary">Pediatria</p>
+            <p className="font-display text-2xl leading-tight text-primary">CarePed</p>
             <p className="text-xs text-muted-foreground">Coleta de dados de enfermagem</p>
           </div>
         </div>
