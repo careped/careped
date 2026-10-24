@@ -33,7 +33,7 @@ export function AppHeader() {
           <div className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
             <Activity className="h-4 w-4" />
           </div>
-          <span className="font-display text-xl text-primary">Pediatria</span>
+          <span className="font-display text-xl text-primary">CarePed</span>
         </Link>
 
         <nav className="flex items-center gap-1.5">

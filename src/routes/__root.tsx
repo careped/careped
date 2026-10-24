@@ -6,6 +6,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -36,7 +37,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
   useEffect(() => {
@@ -79,20 +80,20 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pediatria — Coleta de Dados de Enfermagem" },
+      { title: "CarePed — Coleta de Dados de Enfermagem" },
       {
         name: "description",
         content:
           "Instrumento digital para coleta de dados de enfermagem em pediatria — preenchimento rápido com respostas padrão configuráveis.",
       },
-      { property: "og:title", content: "Pediatria — Coleta de Dados de Enfermagem" },
+      { property: "og:title", content: "CarePed — Coleta de Dados de Enfermagem" },
       {
         property: "og:description",
         content:
           "Ficha de avaliação de enfermagem pediátrica, rápida e bonita, com respostas padrão por enfermeiro.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:title", content: "Pediatria — Coleta de Dados de Enfermagem" },
+      { name: "twitter:title", content: "CarePed — Coleta de Dados de Enfermagem" },
       { name: "description", content: "Patient Forms Plus digitizes patient intake forms, saving responses to patient profiles." },
       { property: "og:description", content: "Patient Forms Plus digitizes patient intake forms, saving responses to patient profiles." },
       { name: "twitter:description", content: "Patient Forms Plus digitizes patient intake forms, saving responses to patient profiles." },
