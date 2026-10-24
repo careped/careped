@@ -555,34 +555,6 @@ export const FORM_SECTIONS: FormSection[] = [
     ],
   },
   {
-    id: "escalas_alerta",
-    title: "Escalas — alerta e consciência",
-    subtitle: "PEWS, Glasgow pediátrica e RASS com pontuação automática",
-    fields: [
-      { key: "scale_pews", label: "PEWS", type: "scale", scaleId: "pews" },
-      { key: "scale_glasgow", label: "Glasgow pediátrica", type: "scale", scaleId: "glasgow" },
-      { key: "scale_rass", label: "RASS", type: "scale", scaleId: "rass" },
-    ],
-  },
-  {
-    id: "escalas_risco",
-    title: "Escalas — quedas, pele e dependência",
-    subtitle: "Humpty Dumpty, Morse, Braden e Fugulin",
-    fields: [
-      { key: "scale_humpty", label: "Humpty Dumpty", type: "scale", scaleId: "humpty" },
-      { key: "scale_morse", label: "Morse", type: "scale", scaleId: "morse" },
-      { key: "scale_braden", label: "Braden", type: "scale", scaleId: "braden" },
-      { key: "scale_fugulin", label: "Fugulin", type: "scale", scaleId: "fugulin" },
-    ],
-  },
-  {
-    id: "escala_dor",
-    title: "Escala de dor (EVA)",
-    fields: [
-      { key: "scale_eva", label: "EVA", type: "scale", scaleId: "eva" },
-    ],
-  },
-  {
     id: "plano_cuidado",
     title: "Diagnósticos e intervenções",
     subtitle: "Diagnósticos NANDA-I com intervenções NIC e aprazamento",
