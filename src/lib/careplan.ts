@@ -423,3 +423,78 @@ export function newCarePlanSet(): CarePlanSet {
     interventions: [],
   };
 }
+
+function str(v: unknown): string {
+  return typeof v === "string" ? v.trim() : "";
+}
+
+/**
+ * Monta o texto da evolução de enfermagem a partir dos dados da ficha.
+ * Recebe o FormData do paciente como record genérico para evitar
+ * dependência circular com form-schema.
+ */
+export function buildEvolution(data: Record<string, unknown>): string {
+  const lines: string[] = [];
+  const hoje = new Date().toLocaleDateString("pt-BR");
+
+  lines.push(`Evolução de enfermagem — ${hoje}`);
+  lines.push("");
+
+  const nome = str(data.nome);
+  const leito = str(data.leito);
+  const idade = str(data.idade);
+  const head: string[] = [];
+  if (nome) head.push(`Paciente ${nome}`);
+  if (idade) head.push(`${idade}`);
+  if (leito) head.push(`leito ${leito}`);
+  if (head.length > 0) lines.push(`${head.join(", ")}.`);
+
+  const motivo = str(data.motivo_descricao);
+  if (motivo) lines.push(`Motivo do internamento: ${motivo}.`);
+  const queixas = str(data.queixas_atuais);
+  if (queixas) lines.push(`Queixas atuais: ${queixas}.`);
+
+  const vitais: string[] = [];
+  const pushVital = (label: string, key: string, suffix: string) => {
+    const v = str(data[key]);
+    if (v) vitais.push(`${label} ${v} ${suffix}`);
+  };
+  pushVital("FR", "fr", "rpm");
+  pushVital("FC", "fc", "bpm");
+  pushVital("PA", "pa", "mmHg");
+  pushVital("Temp", "temp", "°C");
+  pushVital("SatO2", "saturacao", "%");
+  if (vitais.length > 0) lines.push(`Sinais vitais: ${vitais.join(", ")}.`);
+
+  const plano = data.careplan;
+  const sets = Array.isArray(plano)
+    ? (plano as CarePlanSet[]).filter((s) => s.diagnosis.trim() !== "")
+    : [];
+  if (sets.length > 0) {
+    lines.push("");
+    lines.push("Diagnósticos de enfermagem e intervenções:");
+    sets.forEach((s, i) => {
+      lines.push(`${i + 1}. ${s.diagnosis}`);
+      for (const it of s.interventions) {
+        lines.push(`   - ${it.text} (${it.schedule})`);
+      }
+    });
+  }
+
+  const extras = str(data.anotacoes_extras);
+  if (extras) {
+    lines.push("");
+    lines.push(`Observações: ${extras}`);
+  }
+
+  const enfermeiro = str(data.enfermeiro_nome);
+  const coren = str(data.coren);
+  if (enfermeiro || coren) {
+    lines.push("");
+    lines.push(
+      [enfermeiro, coren ? `COREN ${coren}` : ""].filter(Boolean).join(" — "),
+    );
+  }
+
+  return lines.join("\n");
+}
