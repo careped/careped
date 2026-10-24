@@ -103,11 +103,17 @@ function PatientEditor() {
 
   const isEvolution = current.id === "evolucao";
   const evolutionText = useMemo(() => buildEvolution(data), [data]);
-  const effectiveDefaults = useMemo(
-    () =>
-      isEvolution ? { ...defaults, evolucao_gerada: evolutionText } : defaults,
-    [defaults, evolutionText, isEvolution],
-  );
+
+  const generateEvolution = () => {
+    const existing = (data.evolucao_gerada as string) || "";
+    if (
+      existing &&
+      !window.confirm("Substituir o texto atual pela evolução gerada?")
+    )
+      return;
+    setData({ ...data, evolucao_gerada: evolutionText });
+    toast.success("Evolução gerada — ajuste à vontade");
+  };
 
   const copyEvolution = async () => {
     const text = (data.evolucao_gerada as string) || evolutionText;
@@ -246,21 +252,30 @@ function PatientEditor() {
             <p className="mt-1 text-sm text-muted-foreground">{current.subtitle}</p>
           ) : null}
           {isEvolution ? (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={copyEvolution}
-              className="mt-3 rounded-full"
-            >
-              <Copy className="h-3.5 w-3.5" /> Copiar evolução
-            </Button>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button
+                size="sm"
+                onClick={generateEvolution}
+                className="rounded-full"
+              >
+                <Sparkles className="h-3.5 w-3.5" /> Gerar evolução
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={copyEvolution}
+                className="rounded-full"
+              >
+                <Copy className="h-3.5 w-3.5" /> Copiar evolução
+              </Button>
+            </div>
           ) : null}
         </header>
 
         <PatientForm
           value={data}
           onChange={setData}
-          defaults={effectiveDefaults}
+          defaults={defaults}
           showDefaultHints
           sections={[current]}
           variant="plain"
