@@ -9,7 +9,9 @@ import { Button } from "@/components/ui/button";
 
 // Scales and the care plan are per-patient assessments, not defaults.
 const DEFAULTABLE_SECTIONS = FORM_SECTIONS.filter((s) =>
-  s.fields.every((f) => f.type !== "scale" && f.type !== "careplan"),
+  s.fields.every(
+    (f) => f.type !== "scale" && f.type !== "scales" && f.type !== "careplan",
+  ),
 );
 
 export const Route = createFileRoute("/_authenticated/settings")({
