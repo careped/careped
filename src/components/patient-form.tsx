@@ -4,6 +4,7 @@ import { FORM_SECTIONS } from "@/lib/form-schema";
 import { getScale, type ScaleValue } from "@/lib/scales";
 import type { CarePlanSet } from "@/lib/careplan";
 import { ScaleField } from "@/components/scale-field";
+import { ScalesField } from "@/components/scales-field";
 import { CarePlanField } from "@/components/careplan-field";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
@@ -49,7 +50,8 @@ export function PatientForm({
   const renderField = (f: FormField) => {
     const v = value[f.key];
     const w = widthClass[f.width ?? "full"];
-    const simpleType = f.type !== "scale" && f.type !== "careplan";
+    const simpleType =
+      f.type !== "scale" && f.type !== "scales" && f.type !== "careplan";
     const defaultHint =
       simpleType &&
       showDefaultHints && defaults && defaults[f.key] &&
@@ -166,6 +168,17 @@ export function PatientForm({
           <ScaleField
             scale={scale}
             value={(v as ScaleValue) ?? {}}
+            onChange={(next) => update(f.key, next)}
+          />
+        </div>
+      );
+    }
+
+    if (f.type === "scales") {
+      return (
+        <div key={f.key} className="col-span-12">
+          <ScalesField
+            value={(v as Record<string, ScaleValue>) ?? {}}
             onChange={(next) => update(f.key, next)}
           />
         </div>

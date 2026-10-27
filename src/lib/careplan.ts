@@ -1,6 +1,8 @@
 // NANDA-I nursing diagnoses and NIC interventions for pediatrics,
 // grouped by domain, plus standard scheduling (aprazamento) options.
 
+import { getScale, scaleBand, scaleTotal } from "@/lib/scales";
+
 export const APRAZAMENTOS = [
   "2/2 horas",
   "4/4 horas",
@@ -465,6 +467,29 @@ export function buildEvolution(data: Record<string, unknown>): string {
   pushVital("Temp", "temp", "°C");
   pushVital("SatO2", "saturacao", "%");
   if (vitais.length > 0) lines.push(`Sinais vitais: ${vitais.join(", ")}.`);
+
+  const escalas = data.escalas;
+  if (escalas && typeof escalas === "object" && !Array.isArray(escalas)) {
+    const scaleLines: string[] = [];
+    for (const [id, val] of Object.entries(
+      escalas as Record<string, Record<string, number>>,
+    )) {
+      const scale = getScale(id);
+      if (!scale) continue;
+      const total = scaleTotal(scale, val);
+      if (total === null) continue;
+      const band = scaleBand(scale, total);
+      const short = scale.title.split("—")[0].trim();
+      scaleLines.push(
+        `${short}: ${total} pts${band ? ` — ${band.label}` : ""}${band?.detail ? `. ${band.detail}` : ""}`,
+      );
+    }
+    if (scaleLines.length > 0) {
+      lines.push("");
+      lines.push("Escalas:");
+      lines.push(...scaleLines);
+    }
+  }
 
   const plano = data.careplan;
   const sets = Array.isArray(plano)

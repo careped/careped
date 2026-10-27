@@ -4,5 +4,6 @@
 - [x] Adicionar seção Diagnósticos e Intervenções (NANDA-I/NIC com aprazamento, conjuntos repetíveis)
 - [x] Renomear o app para CarePed (header, login, títulos das páginas)
 - [x] Rodar atualização de segurança dos pacotes TanStack
-- [x] Mover escalas da ficha para área "Calculadoras" (/tools) — uso varia por serviço/idade
-- [x] Gerar evolução de enfermagem automaticamente a partir da ficha (seção Evolução + botão copiar)
+- [x] Calculadoras avulsas em /tools (sem salvar)
+- [x] Escalas opcionais por paciente: etapa "Escalas" na ficha com seletor "Adicionar escala"
+- [x] Evolução gerada a partir das escalas aplicadas + diagnósticos/intervenções (botão Gerar/Copiar)

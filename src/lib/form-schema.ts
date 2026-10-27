@@ -12,6 +12,7 @@ export type FieldType =
   | "radio"
   | "chips" // multi-select pills
   | "scale" // interactive scored clinical scale
+  | "scales" // optional per-patient set of scored scales
   | "careplan"; // repeatable diagnosis + interventions sets
 
 export interface FormField {
@@ -555,6 +556,13 @@ export const FORM_SECTIONS: FormSection[] = [
     ],
   },
   {
+    id: "escalas",
+    title: "Escalas",
+    subtitle:
+      "Aplique só as escalas que o seu serviço usa para este paciente — os resultados entram na evolução",
+    fields: [{ key: "escalas", label: "Escalas aplicadas", type: "scales" }],
+  },
+  {
     id: "plano_cuidado",
     title: "Diagnósticos e intervenções",
     subtitle: "Diagnósticos NANDA-I com intervenções NIC e aprazamento",
@@ -585,7 +593,12 @@ export const FORM_SECTIONS: FormSection[] = [
   },
 ];
 
-export type FormValue = string | string[] | ScaleValue | CarePlanSet[];
+export type FormValue =
+  | string
+  | string[]
+  | ScaleValue
+  | CarePlanSet[]
+  | Record<string, ScaleValue>;
 
 export type FormData = Record<string, FormValue>;
 
@@ -594,7 +607,7 @@ export function emptyFormData(): FormData {
   for (const s of FORM_SECTIONS) {
     for (const f of s.fields) {
       if (f.type === "chips" || f.type === "careplan") d[f.key] = [];
-      else if (f.type === "scale") d[f.key] = {};
+      else if (f.type === "scale" || f.type === "scales") d[f.key] = {};
       else d[f.key] = "";
     }
   }
