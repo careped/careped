@@ -9,3 +9,5 @@
 - [x] Calculadoras avulsas em /tools (sem salvar)
 - [x] Escalas opcionais por paciente: etapa "Escalas" na ficha com seletor "Adicionar escala"
 - [x] Evolução gerada a partir das escalas aplicadas + diagnósticos/intervenções (botão Gerar/Copiar)
+- [x] Aba "Superfície corporal" em /tools: calculadora de SC por peso e altura (Mosteller + DuBois, Haycock, Gehan, Takahira, Fujimoto)
+
