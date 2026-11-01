@@ -201,4 +201,3 @@ export function BsaCalculator() {
   );
 }
 
-export const BSA_FORMULA_COUNT = BSA_FORMULAS.length;
