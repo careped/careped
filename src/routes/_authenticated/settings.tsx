@@ -15,6 +15,14 @@ const DEFAULTABLE_SECTIONS = FORM_SECTIONS.filter((s) =>
 );
 
 export const Route = createFileRoute("/_authenticated/settings")({
+  head: () => ({ meta: [
+    { title: "Respostas padrão — CarePed" },
+    { name: "description", content: "Configure suas respostas padrão para agilizar avaliações de enfermagem." },
+    { property: "og:title", content: "Respostas padrão — CarePed" },
+    { property: "og:description", content: "Configure suas respostas padrão para agilizar avaliações de enfermagem." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: SettingsPage,
 });
 

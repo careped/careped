@@ -26,6 +26,14 @@ interface PatientRow {
 }
 
 export const Route = createFileRoute("/_authenticated/patients/")({
+  head: () => ({ meta: [
+    { title: "Pacientes — CarePed" },
+    { name: "description", content: "Organize as fichas e avaliações dos seus pacientes pediátricos." },
+    { property: "og:title", content: "Pacientes — CarePed" },
+    { property: "og:description", content: "Organize as fichas e avaliações dos seus pacientes pediátricos." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: PatientsList,
 });
 

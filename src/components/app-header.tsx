@@ -1,5 +1,6 @@
 import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
-import { Activity, Calculator, LogOut, Settings, Users } from "lucide-react";
+import { Calculator, LogOut, Settings, Users } from "lucide-react";
+import carepedLogo from "@/assets/careped-logo.png";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -30,10 +31,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <Link to="/patients" className="flex items-center gap-2">
-          <div className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <Activity className="h-4 w-4" />
-          </div>
-          <span className="font-display text-xl text-primary">CarePed</span>
+          <img src={carepedLogo} alt="CarePed" className="h-auto w-32 shrink-0 sm:w-40" />
         </Link>
 
         <nav className="flex items-center gap-1.5">

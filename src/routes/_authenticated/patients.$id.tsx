@@ -17,6 +17,14 @@ import {
 } from "@/components/ui/sheet";
 
 export const Route = createFileRoute("/_authenticated/patients/$id")({
+  head: () => ({ meta: [
+    { title: "Ficha do paciente — CarePed" },
+    { name: "description", content: "Registre anamnese, exame físico, escalas e evolução do paciente." },
+    { property: "og:title", content: "Ficha do paciente — CarePed" },
+    { property: "og:description", content: "Registre anamnese, exame físico, escalas e evolução do paciente." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: PatientEditor,
 });
 
