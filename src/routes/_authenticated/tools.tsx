@@ -56,7 +56,7 @@ function ToolsPage() {
       </header>
 
       <Tabs defaultValue="escalas">
-        <TabsList className="h-auto w-full flex-wrap gap-1 rounded-full bg-brand-soft p-1">
+        <TabsList className="h-auto flex-wrap gap-1 rounded-full bg-brand-soft p-1">
           <TabsTrigger
             value="escalas"
             className="rounded-full px-4 py-1.5 text-primary data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:shadow-sm"
