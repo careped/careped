@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Atualizar a cor principal para lavanda #B7ABD3 e criar logo a partir da imagem enviada, incluindo ícone do app
+- [x] Atualizar a cor principal para lavanda #B7ABD3 e criar logo a partir da imagem enviada, incluindo ícone do app
 
 - [x] Adicionar escalas (PEWS, Glasgow, RASS, Humpty Dumpty, Morse, Braden, Fugulin, EVA) com pontuação automática
 - [x] Adicionar seção Diagnósticos e Intervenções (NANDA-I/NIC com aprazamento, conjuntos repetíveis)
