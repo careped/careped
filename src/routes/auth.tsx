@@ -14,6 +14,14 @@ export const Route = createFileRoute("/auth")({
     const { data } = await supabase.auth.getSession();
     if (data.session) throw redirect({ to: "/patients" });
   },
+  head: () => ({ meta: [
+    { title: "Entrar — CarePed" },
+    { name: "description", content: "Acesse sua conta CarePed para acompanhar pacientes e avaliações de enfermagem." },
+    { property: "og:title", content: "Entrar — CarePed" },
+    { property: "og:description", content: "Acesse sua conta CarePed para acompanhar pacientes e avaliações de enfermagem." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: AuthPage,
 });
 

@@ -16,6 +16,10 @@ export const Route = createFileRoute("/_authenticated/tools")({
   head: () => ({
     meta: [
       { title: "Calculadoras — CarePed" },
+      { property: "og:title", content: "Calculadoras — CarePed" },
+      { property: "og:description", content: "Calcule resultados de escalas clínicas pediátricas no CarePed." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       {
         name: "description",
         content:
