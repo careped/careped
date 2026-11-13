@@ -1,3 +1,5 @@
+import { ptBR } from "@clerk/localizations";
+import { ClerkProvider } from "@clerk/tanstack-react-start";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -10,9 +12,10 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportVendorError } from "../lib/Vendor-error-reporting";
 import { Toaster } from "@/components/ui/sonner";
-import { supabase } from "@/integrations/supabase/client";
+
+const DESCRICAO =
+  "CarePed digitaliza o instrumento de coleta de dados de enfermagem em pediatria: preenchimento rápido, respostas padrão configuráveis e acesso offline.";
 
 function NotFoundComponent() {
   return (
@@ -39,16 +42,11 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportVendorError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="font-display text-xl tracking-tight text-foreground">
-          Algo deu errado
-        </h1>
+        <h1 className="font-display text-xl tracking-tight text-foreground">Algo deu errado</h1>
         <p className="mt-2 text-sm text-muted-foreground">
           Tente novamente ou volte para o início.
         </p>
@@ -78,30 +76,26 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Pediatria — Coleta de Dados de Enfermagem" },
-      {
-        name: "description",
-        content:
-          "Instrumento digital para coleta de dados de enfermagem em pediatria — preenchimento rápido com respostas padrão configuráveis.",
-      },
-      { property: "og:title", content: "Pediatria — Coleta de Dados de Enfermagem" },
-      {
-        property: "og:description",
-        content:
-          "Ficha de avaliação de enfermagem pediátrica, rápida e bonita, com respostas padrão por enfermeiro.",
-      },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { title: "CarePed — Coleta de dados de enfermagem em pediatria" },
+      { name: "description", content: DESCRICAO },
+      { name: "theme-color", content: "#0c4a6e" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+      { name: "apple-mobile-web-app-title", content: "CarePed" },
+      { name: "apple-mobile-web-app-status-bar-style", content: "default" },
+      { property: "og:title", content: "CarePed" },
+      { property: "og:description", content: DESCRICAO },
       { property: "og:type", content: "website" },
-      { name: "twitter:title", content: "Pediatria — Coleta de Dados de Enfermagem" },
-      { name: "description", content: "Patient Forms Plus digitizes patient intake forms, saving responses to patient profiles." },
-      { property: "og:description", content: "Patient Forms Plus digitizes patient intake forms, saving responses to patient profiles." },
-      { name: "twitter:description", content: "Patient Forms Plus digitizes patient intake forms, saving responses to patient profiles." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4b4ef4b1-2ce4-474f-a106-0b84e73e77ed/id-preview-e329aeb6--f82b8f5d-19f8-4d1d-bc09-674b9bd3528c.Vendor.app-1782693150665.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/4b4ef4b1-2ce4-474f-a106-0b84e73e77ed/id-preview-e329aeb6--f82b8f5d-19f8-4d1d-bc09-674b9bd3528c.Vendor.app-1782693150665.png" },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:locale", content: "pt_BR" },
+      { name: "twitter:card", content: "summary" },
+      { name: "twitter:title", content: "CarePed" },
+      { name: "twitter:description", content: DESCRICAO },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "manifest", href: "/manifest.webmanifest" },
+      { rel: "icon", href: "/icons/icon-192.png", type: "image/png" },
+      { rel: "apple-touch-icon", href: "/icons/apple-touch-icon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -132,21 +126,19 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
-  const router = useRouter();
 
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((event) => {
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
-      router.invalidate();
-      if (event !== "SIGNED_OUT") queryClient.invalidateQueries();
-    });
-    return () => sub.subscription.unsubscribe();
-  }, [router, queryClient]);
+    if (import.meta.env.PROD && "serviceWorker" in navigator) {
+      void navigator.serviceWorker.register("/sw.js");
+    }
+  }, []);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <Outlet />
-      <Toaster richColors position="top-right" />
-    </QueryClientProvider>
+    <ClerkProvider localization={ptBR} afterSignOutUrl="/entrar">
+      <QueryClientProvider client={queryClient}>
+        <Outlet />
+        <Toaster richColors position="top-right" />
+      </QueryClientProvider>
+    </ClerkProvider>
   );
 }

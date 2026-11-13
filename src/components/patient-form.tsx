@@ -39,14 +39,15 @@ export function PatientForm({
 }: Props) {
   const allIds = useMemo(() => sections.map((s) => s.id), [sections]);
 
-  const update = (key: string, v: string | string[]) =>
-    onChange({ ...value, [key]: v });
+  const update = (key: string, v: string | string[]) => onChange({ ...value, [key]: v });
 
   const renderField = (f: FormField) => {
     const v = value[f.key];
     const w = widthClass[f.width ?? "full"];
     const defaultHint =
-      showDefaultHints && defaults && defaults[f.key] &&
+      showDefaultHints &&
+      defaults &&
+      defaults[f.key] &&
       (Array.isArray(defaults[f.key])
         ? (defaults[f.key] as string[]).length > 0
         : defaults[f.key] !== "");
@@ -136,10 +137,7 @@ export function PatientForm({
                   type="button"
                   key={opt}
                   onClick={() =>
-                    update(
-                      f.key,
-                      active ? arr.filter((x) => x !== opt) : [...arr, opt],
-                    )
+                    update(f.key, active ? arr.filter((x) => x !== opt) : [...arr, opt])
                   }
                   className={cn("chip", active && "chip-active")}
                 >

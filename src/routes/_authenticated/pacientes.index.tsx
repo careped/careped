@@ -1,10 +1,8 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { Loader2, Plus, Search, Trash2, UserRound } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Plus, Search, UserRound, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+
 import {
   AlertDialog,
   AlertDialogAction,
@@ -16,65 +14,52 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { createPatient, deletePatient, listPatients, type PatientRow } from "@/lib/api";
 
-interface PatientRow {
-  id: string;
-  name: string;
-  bed: string | null;
-  medical_record_no: string | null;
-  updated_at: string;
-}
-
-export const Route = createFileRoute("/_authenticated/patients/")({
-  component: PatientsList,
+export const Route = createFileRoute("/_authenticated/pacientes/")({
+  component: ListaPacientes,
 });
 
-function PatientsList() {
-  const [patients, setPatients] = useState<PatientRow[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [q, setQ] = useState("");
-  const [creating, setCreating] = useState(false);
+function ListaPacientes() {
+  const navigate = useNavigate();
+  const [pacientes, setPacientes] = useState<PatientRow[]>([]);
+  const [carregando, setCarregando] = useState(true);
+  const [busca, setBusca] = useState("");
+  const [criando, setCriando] = useState(false);
 
   useEffect(() => {
-    void load();
+    void listPatients()
+      .then(setPacientes)
+      .catch((e: unknown) => toast.error(e instanceof Error ? e.message : "Erro ao carregar"))
+      .finally(() => setCarregando(false));
   }, []);
 
-  async function load() {
-    setLoading(true);
-    const { data, error } = await supabase
-      .from("patients")
-      .select("id,name,bed,medical_record_no,updated_at")
-      .order("updated_at", { ascending: false });
-    if (error) toast.error(error.message);
-    setPatients(data ?? []);
-    setLoading(false);
+  async function criar() {
+    setCriando(true);
+    try {
+      const { id } = await createPatient();
+      await navigate({ to: "/pacientes/$id", params: { id } });
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Não foi possível criar o paciente");
+      setCriando(false);
+    }
   }
 
-  async function createPatient() {
-    setCreating(true);
-    const { data: u } = await supabase.auth.getUser();
-    if (!u.user) return;
-    const { data, error } = await supabase
-      .from("patients")
-      .insert({ user_id: u.user.id, name: "Novo paciente" })
-      .select("id")
-      .single();
-    setCreating(false);
-    if (error || !data) return toast.error(error?.message ?? "Erro");
-    window.location.href = `/patients/${data.id}`;
+  async function remover(id: string) {
+    try {
+      await deletePatient({ data: { id } });
+      setPacientes((p) => p.filter((x) => x.id !== id));
+      toast.success("Paciente removido");
+    } catch (e) {
+      toast.error(e instanceof Error ? e.message : "Não foi possível remover");
+    }
   }
 
-  async function remove(id: string) {
-    const { error } = await supabase.from("patients").delete().eq("id", id);
-    if (error) return toast.error(error.message);
-    toast.success("Paciente removido");
-    setPatients((p) => p.filter((x) => x.id !== id));
-  }
-
-  const filtered = patients.filter((p) =>
-    [p.name, p.bed, p.medical_record_no].some((v) =>
-      (v ?? "").toLowerCase().includes(q.toLowerCase()),
-    ),
+  const termo = busca.toLowerCase();
+  const filtrados = pacientes.filter((p) =>
+    [p.name, p.bed, p.medical_record_no].some((v) => (v ?? "").toLowerCase().includes(termo)),
   );
 
   return (
@@ -86,42 +71,49 @@ function PatientsList() {
             Crianças de 28 dias até 11 anos, 11 meses e 29 dias.
           </p>
         </div>
-        <Button onClick={createPatient} disabled={creating} size="lg" className="rounded-full">
-          <Plus className="h-4 w-4" /> Novo paciente
+        <Button onClick={criar} disabled={criando} size="lg" className="rounded-full">
+          {criando ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
+          Novo paciente
         </Button>
       </div>
 
-      <div className="mb-6 relative max-w-md">
+      <div className="relative mb-6 max-w-md">
         <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
         <Input
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
+          value={busca}
+          onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar por nome, leito ou prontuário"
           className="pl-9"
         />
       </div>
 
-      {loading ? (
+      {carregando ? (
         <p className="text-sm text-muted-foreground">Carregando…</p>
-      ) : filtered.length === 0 ? (
+      ) : filtrados.length === 0 ? (
         <div className="rounded-2xl border border-dashed border-border bg-card/60 p-12 text-center">
           <UserRound className="mx-auto h-10 w-10 text-muted-foreground" />
-          <p className="mt-3 font-display text-xl text-primary">Nenhum paciente ainda</p>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Crie o primeiro para começar a registrar a ficha.
+          <p className="mt-3 font-display text-xl text-primary">
+            {pacientes.length === 0 ? "Nenhum paciente ainda" : "Nada encontrado"}
           </p>
-          <Button onClick={createPatient} className="mt-4 rounded-full">
-            <Plus className="h-4 w-4" /> Criar paciente
-          </Button>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {pacientes.length === 0
+              ? "Crie o primeiro para começar a registrar a ficha."
+              : "Tente outro nome, leito ou número de prontuário."}
+          </p>
+          {pacientes.length === 0 ? (
+            <Button onClick={criar} disabled={criando} className="mt-4 rounded-full">
+              <Plus className="h-4 w-4" /> Criar paciente
+            </Button>
+          ) : null}
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p) => (
+          {filtrados.map((p) => (
             <div
               key={p.id}
               className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-all hover:border-brand/60 hover:shadow-md"
             >
-              <Link to="/patients/$id" params={{ id: p.id }} className="block">
+              <Link to="/pacientes/$id" params={{ id: p.id }} className="block">
                 <div className="flex items-start gap-3">
                   <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-primary">
                     <UserRound className="h-5 w-5" />
@@ -141,8 +133,8 @@ function PatientsList() {
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <button
-                    className="absolute right-3 top-3 rounded-full p-1.5 text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive group-hover:opacity-100"
-                    aria-label="Remover"
+                    className="absolute right-3 top-3 rounded-full p-1.5 text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100"
+                    aria-label={`Remover ${p.name}`}
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -156,7 +148,9 @@ function PatientsList() {
                   </AlertDialogHeader>
                   <AlertDialogFooter>
                     <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                    <AlertDialogAction onClick={() => remove(p.id)}>Remover</AlertDialogAction>
+                    <AlertDialogAction onClick={() => void remover(p.id)}>
+                      Remover
+                    </AlertDialogAction>
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>

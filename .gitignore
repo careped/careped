@@ -30,3 +30,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Segredos locais
+.env
+.env.local
+
+# Vercel
+.vercel
+
+# clerk configuration (can include secrets)
+/.clerk/
+
+# Clerk keyless (dev)
+.clerk

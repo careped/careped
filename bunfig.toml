@@ -1,6 +1,3 @@
 [install]
-# 24h supply-chain guard: skip package versions published less than a day ago.
+# Guarda contra supply-chain: ignora versões publicadas há menos de 24h.
 minimumReleaseAge = 86400
-# Each entry bypasses the 24h guard for one package — confirm with the user
-# before adding any.
-minimumReleaseAgeExcludes = ["@vendor/vite-tanstack-config", "@vendor/mcp-js", "@vendor/vite-plugin-dev-server-bridge", "@vendor/vite-plugin-hmr-gate"]

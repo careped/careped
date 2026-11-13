@@ -1,13 +1,7 @@
 // Form schema for "Instrumento de Coleta de Dados — Pediatria"
 // Maps every question in the PDF to a structured field definition.
 
-export type FieldType =
-  | "text"
-  | "textarea"
-  | "number"
-  | "date"
-  | "radio"
-  | "chips"; // multi-select pills
+export type FieldType = "text" | "textarea" | "number" | "date" | "radio" | "chips"; // multi-select pills
 
 export interface FormField {
   key: string;
@@ -38,20 +32,29 @@ export const FORM_SECTIONS: FormSection[] = [
       { key: "prontuario", label: "Nº do prontuário", type: "text", width: "third" },
       { key: "data_nasc", label: "Data de nascimento", type: "date", width: "third" },
       { key: "idade", label: "Idade", type: "text", width: "third" },
-      { key: "sexo", label: "Sexo", type: "radio", options: ["Feminino", "Masculino"], width: "third" },
+      {
+        key: "sexo",
+        label: "Sexo",
+        type: "radio",
+        options: ["Feminino", "Masculino"],
+        width: "third",
+      },
       { key: "raca", label: "Raça", type: "text", width: "third" },
       { key: "escolaridade", label: "Escolaridade", type: "text", width: "half" },
       { key: "procedencia", label: "Procedência", type: "text", width: "half" },
       { key: "responsavel_nome", label: "Nome do responsável", type: "text", width: "half" },
-      { key: "responsavel_escolaridade", label: "Escolaridade do responsável", type: "text", width: "half" },
+      {
+        key: "responsavel_escolaridade",
+        label: "Escolaridade do responsável",
+        type: "text",
+        width: "half",
+      },
     ],
   },
   {
     id: "historico",
     title: "Histórico pregresso / obstétrico",
-    fields: [
-      { key: "historico_texto", label: "Descrição", type: "textarea", width: "full" },
-    ],
+    fields: [{ key: "historico_texto", label: "Descrição", type: "textarea", width: "full" }],
   },
   {
     id: "internamento",
@@ -97,7 +100,12 @@ export const FORM_SECTIONS: FormSection[] = [
           "Terror noturno",
         ],
       },
-      { key: "sono_caracteristicas", label: "Características do sono", type: "text", width: "full" },
+      {
+        key: "sono_caracteristicas",
+        label: "Características do sono",
+        type: "text",
+        width: "full",
+      },
       { key: "dorme_bem", label: "Dorme bem?", type: "radio", options: SIM_NAO, width: "half" },
       { key: "dorme_bem_motivo", label: "Motivo (se não)", type: "text", width: "half" },
     ],
@@ -116,10 +124,28 @@ export const FORM_SECTIONS: FormSection[] = [
       { key: "dor", label: "Dor", type: "radio", options: SIM_NAO, width: "third" },
       { key: "dor_local", label: "Localização", type: "text", width: "third" },
       { key: "dor_intensidade", label: "Intensidade (0-10)", type: "text", width: "third" },
-      { key: "olhos", label: "Olhos", type: "radio", options: ["Simétricos", "Assimétricos"], width: "half" },
+      {
+        key: "olhos",
+        label: "Olhos",
+        type: "radio",
+        options: ["Simétricos", "Assimétricos"],
+        width: "half",
+      },
       { key: "conjuntivas", label: "Aspecto das conjuntivas", type: "text", width: "half" },
-      { key: "acuidade_visual", label: "Acuidade visual", type: "radio", options: ["Preservada", "Prejudicada"], width: "half" },
-      { key: "audicao", label: "Condição da audição", type: "radio", options: ["Normal", "Diminuída"], width: "half" },
+      {
+        key: "acuidade_visual",
+        label: "Acuidade visual",
+        type: "radio",
+        options: ["Preservada", "Prejudicada"],
+        width: "half",
+      },
+      {
+        key: "audicao",
+        label: "Condição da audição",
+        type: "radio",
+        options: ["Normal", "Diminuída"],
+        width: "half",
+      },
     ],
   },
   {
@@ -148,7 +174,13 @@ export const FORM_SECTIONS: FormSection[] = [
         type: "chips",
         options: ["Verbais", "Sensitivos", "Dolorosos"],
       },
-      { key: "convulsoes", label: "Crises convulsivas", type: "radio", options: SIM_NAO, width: "third" },
+      {
+        key: "convulsoes",
+        label: "Crises convulsivas",
+        type: "radio",
+        options: SIM_NAO,
+        width: "third",
+      },
       { key: "convulsoes_tipo", label: "Tipo", type: "text", width: "third" },
       { key: "convulsoes_frequencia", label: "Frequência", type: "text", width: "third" },
     ],
@@ -196,8 +228,19 @@ export const FORM_SECTIONS: FormSection[] = [
         ],
       },
       { key: "outras_lesoes", label: "Outras lesões", type: "text", width: "half" },
-      { key: "localizacao_alteracoes", label: "Localização das alterações", type: "text", width: "half" },
-      { key: "turgor", label: "Turgor e elasticidade", type: "radio", options: ["Normal", "Diminuído"], width: "half" },
+      {
+        key: "localizacao_alteracoes",
+        label: "Localização das alterações",
+        type: "text",
+        width: "half",
+      },
+      {
+        key: "turgor",
+        label: "Turgor e elasticidade",
+        type: "radio",
+        options: ["Normal", "Diminuído"],
+        width: "half",
+      },
       {
         key: "temperatura_corporal",
         label: "Temperatura corporal",
@@ -225,16 +268,34 @@ export const FORM_SECTIONS: FormSection[] = [
         options: ["Hidratação", "Desidratação", "Sede", "Náusea", "Vômito", "Edema", "Anasarca"],
       },
       { key: "edema_local", label: "Local do edema", type: "text", width: "half" },
-      { key: "fontanela", label: "Fontanela", type: "radio", options: ["Normal", "Abaulada", "Deprimida"], width: "half" },
+      {
+        key: "fontanela",
+        label: "Fontanela",
+        type: "radio",
+        options: ["Normal", "Abaulada", "Deprimida"],
+        width: "half",
+      },
     ],
   },
   {
     id: "cuidado_corporal",
     title: "Cuidado corporal",
     fields: [
-      { key: "higiene", label: "Higiene", type: "radio", options: ["Preservada", "Prejudicada"], width: "half" },
+      {
+        key: "higiene",
+        label: "Higiene",
+        type: "radio",
+        options: ["Preservada", "Prejudicada"],
+        width: "half",
+      },
       { key: "higiene_onde", label: "Onde está prejudicada", type: "text", width: "half" },
-      { key: "autocuidado", label: "Capacidade para autocuidado", type: "radio", options: SIM_NAO, width: "half" },
+      {
+        key: "autocuidado",
+        label: "Capacidade para autocuidado",
+        type: "radio",
+        options: SIM_NAO,
+        width: "half",
+      },
       {
         key: "higiene_bucal",
         label: "Higiene bucal",
@@ -256,7 +317,12 @@ export const FORM_SECTIONS: FormSection[] = [
         type: "chips",
         options: ["Limpo", "Sujo", "Pediculose", "Seborreia", "Alopecia"],
       },
-      { key: "couro_outras", label: "Outras alterações do couro cabeludo", type: "text", width: "full" },
+      {
+        key: "couro_outras",
+        label: "Outras alterações do couro cabeludo",
+        type: "text",
+        width: "full",
+      },
     ],
   },
   {
@@ -277,7 +343,12 @@ export const FORM_SECTIONS: FormSection[] = [
           "Rinorreia",
         ],
       },
-      { key: "tosse_caracteristicas", label: "Características da tosse", type: "text", width: "full" },
+      {
+        key: "tosse_caracteristicas",
+        label: "Características da tosse",
+        type: "text",
+        width: "full",
+      },
       {
         key: "respiracao",
         label: "Respiração",
@@ -315,7 +386,13 @@ export const FORM_SECTIONS: FormSection[] = [
           "Estertor grosso",
         ],
       },
-      { key: "oxigenoterapia", label: "Oxigenoterapia", type: "radio", options: SIM_NAO, width: "third" },
+      {
+        key: "oxigenoterapia",
+        label: "Oxigenoterapia",
+        type: "radio",
+        options: SIM_NAO,
+        width: "third",
+      },
       { key: "oxigenoterapia_qual", label: "Qual?", type: "text", width: "third" },
       { key: "fio2", label: "FiO₂", type: "text", width: "third" },
     ],
@@ -436,10 +513,23 @@ export const FORM_SECTIONS: FormSection[] = [
         key: "abdome",
         label: "Abdome",
         type: "chips",
-        options: ["Plano", "Flácido", "Tenso", "Distendido", "Escavado", "Globoso", "Presença de massa"],
+        options: [
+          "Plano",
+          "Flácido",
+          "Tenso",
+          "Distendido",
+          "Escavado",
+          "Globoso",
+          "Presença de massa",
+        ],
       },
       { key: "massa_local", label: "Localização da massa", type: "text", width: "full" },
-      { key: "som_abdominal", label: "Som", type: "chips", options: ["Maciço", "Submaciço", "Timpânico"] },
+      {
+        key: "som_abdominal",
+        label: "Som",
+        type: "chips",
+        options: ["Maciço", "Submaciço", "Timpânico"],
+      },
       {
         key: "dispositivos_elim",
         label: "Dispositivos",
@@ -468,7 +558,12 @@ export const FORM_SECTIONS: FormSection[] = [
           "Não deambula",
         ],
       },
-      { key: "restricao_onde", label: "Restrição/Não deambula — motivo/local", type: "text", width: "full" },
+      {
+        key: "restricao_onde",
+        label: "Restrição/Não deambula — motivo/local",
+        type: "text",
+        width: "full",
+      },
       {
         key: "ossea_chips",
         label: "Alterações ósseas/coluna",
@@ -476,9 +571,21 @@ export const FORM_SECTIONS: FormSection[] = [
         options: ["Alterações ósseas", "Desvio de coluna"],
       },
       { key: "ossea_local", label: "Local/características", type: "text", width: "full" },
-      { key: "exercicio", label: "Pratica exercício?", type: "radio", options: SIM_NAO, width: "third" },
+      {
+        key: "exercicio",
+        label: "Pratica exercício?",
+        type: "radio",
+        options: SIM_NAO,
+        width: "third",
+      },
       { key: "ativo", label: "É ativo?", type: "radio", options: SIM_NAO, width: "third" },
-      { key: "cabeca_firme", label: "Cabeça firme e alinhada ao tronco?", type: "radio", options: SIM_NAO, width: "third" },
+      {
+        key: "cabeca_firme",
+        label: "Cabeça firme e alinhada ao tronco?",
+        type: "radio",
+        options: SIM_NAO,
+        width: "third",
+      },
       {
         key: "forca_muscular",
         label: "Força muscular",
@@ -540,11 +647,23 @@ export const FORM_SECTIONS: FormSection[] = [
     id: "imunologica",
     title: "Regulação imunológica",
     fields: [
-      { key: "imunizacao", label: "Imunização", type: "radio", options: ["Completa", "Incompleta"], width: "half" },
+      {
+        key: "imunizacao",
+        label: "Imunização",
+        type: "radio",
+        options: ["Completa", "Incompleta"],
+        width: "half",
+      },
       { key: "imunizacao_obs", label: "Observações de imunização", type: "text", width: "half" },
       { key: "alergias", label: "Alergias", type: "radio", options: SIM_NAO, width: "third" },
       { key: "alergias_quais", label: "Quais alergias", type: "text", width: "third" },
-      { key: "doencas_imuno", label: "Doenças imunológicas", type: "radio", options: SIM_NAO, width: "third" },
+      {
+        key: "doencas_imuno",
+        label: "Doenças imunológicas",
+        type: "radio",
+        options: SIM_NAO,
+        width: "third",
+      },
       { key: "doencas_imuno_quais", label: "Quais", type: "text", width: "full" },
     ],
   },
@@ -554,7 +673,12 @@ export const FORM_SECTIONS: FormSection[] = [
     fields: [
       { key: "anotacoes_extras", label: "Anotações extras", type: "textarea", width: "full" },
       { key: "evolucao", label: "Evolução de enfermagem", type: "textarea", width: "full" },
-      { key: "diagnosticos_nanda", label: "Diagnósticos (NANDA-I)", type: "textarea", width: "full" },
+      {
+        key: "diagnosticos_nanda",
+        label: "Diagnósticos (NANDA-I)",
+        type: "textarea",
+        width: "full",
+      },
       { key: "resultados_noc", label: "Resultados (NOC)", type: "textarea", width: "full" },
       { key: "intervencoes_nic", label: "Intervenções (NIC)", type: "textarea", width: "full" },
       { key: "enfermeiro_nome", label: "Enfermeiro(a)", type: "text", width: "third" },
