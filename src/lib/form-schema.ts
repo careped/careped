@@ -719,14 +719,6 @@ export const FORM_SECTIONS: FormSection[] = [
     title: "Anotações e assinatura",
     fields: [
       { key: "anotacoes_extras", label: "Anotações extras", type: "textarea", width: "full" },
-      {
-        key: "diagnosticos_nanda",
-        label: "Diagnósticos (NANDA-I)",
-        type: "textarea",
-        width: "full",
-      },
-      { key: "resultados_noc", label: "Resultados (NOC)", type: "textarea", width: "full" },
-      { key: "intervencoes_nic", label: "Intervenções (NIC)", type: "textarea", width: "full" },
       { key: "enfermeiro_nome", label: "Enfermeiro(a)", type: "text", width: "third" },
       { key: "coren", label: "COREN", type: "text", width: "third" },
       { key: "assinatura_data", label: "Data", type: "date", width: "third", personal: true },
