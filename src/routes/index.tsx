@@ -3,8 +3,20 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
 
+const DESCRICAO = "Coleta de dados, escalas clínicas e evolução de enfermagem pediátrica.";
+
 export const Route = createFileRoute("/")({
   ssr: false,
+  head: () => ({
+    meta: [
+      { title: "CarePed: enfermagem pediátrica" },
+      { name: "description", content: DESCRICAO },
+      { property: "og:title", content: "CarePed: enfermagem pediátrica" },
+      { property: "og:description", content: DESCRICAO },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Entrada,
 });
 

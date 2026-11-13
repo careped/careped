@@ -1,7 +1,19 @@
 // Form schema for "Instrumento de Coleta de Dados — Pediatria"
 // Maps every question in the PDF to a structured field definition.
 
-export type FieldType = "text" | "textarea" | "number" | "date" | "radio" | "chips"; // multi-select pills
+import type { ScaleValue } from "@/lib/scales";
+import type { CarePlanSet } from "@/lib/careplan";
+
+export type FieldType =
+  | "text"
+  | "textarea"
+  | "number"
+  | "date"
+  | "radio"
+  | "chips" // multi-select pills
+  | "scale" // interactive scored clinical scale
+  | "scales" // optional per-patient set of scored scales
+  | "careplan"; // repeatable diagnosis + interventions sets
 
 export interface FormField {
   key: string;
@@ -11,12 +23,22 @@ export interface FormField {
   placeholder?: string;
   suffix?: string;
   width?: "full" | "half" | "third";
+  scaleId?: string;
+  /** Valor derivado de outros campos: nao e editavel nem salvo. */
+  computed?: ComputedFieldId;
+  /** Dado do paciente, nunca uma resposta padrao do enfermeiro. */
+  personal?: boolean;
 }
+
+/** Campos calculados a partir do resto da ficha. */
+export type ComputedFieldId = "imc";
 
 export interface FormSection {
   id: string;
   title: string;
   subtitle?: string;
+  /** Secao inteira de dados do paciente: fica fora das respostas padrao. */
+  personal?: boolean;
   fields: FormField[];
 }
 
@@ -25,6 +47,7 @@ const SIM_NAO = ["SIM", "NÃO"];
 export const FORM_SECTIONS: FormSection[] = [
   {
     id: "identificacao",
+    personal: true,
     title: "Identificação",
     fields: [
       { key: "nome", label: "Nome", type: "text", width: "full" },
@@ -53,11 +76,13 @@ export const FORM_SECTIONS: FormSection[] = [
   },
   {
     id: "historico",
+    personal: true,
     title: "Histórico pregresso / obstétrico",
     fields: [{ key: "historico_texto", label: "Descrição", type: "textarea", width: "full" }],
   },
   {
     id: "internamento",
+    personal: true,
     title: "Motivo do internamento",
     fields: [
       { key: "data_admissao", label: "Data de admissão", type: "date", width: "third" },
@@ -67,6 +92,7 @@ export const FORM_SECTIONS: FormSection[] = [
   },
   {
     id: "sinais_vitais",
+    personal: true,
     title: "Sinais vitais / antropometria",
     fields: [
       { key: "fr", label: "FR (respiração)", type: "number", suffix: "rpm", width: "third" },
@@ -77,7 +103,7 @@ export const FORM_SECTIONS: FormSection[] = [
       { key: "saturacao", label: "Saturação", type: "number", suffix: "%", width: "third" },
       { key: "peso", label: "Peso", type: "number", suffix: "Kg", width: "third" },
       { key: "estatura", label: "Estatura", type: "number", suffix: "cm", width: "third" },
-      { key: "imc", label: "IMC", type: "number", width: "third" },
+      { key: "imc", label: "IMC", type: "number", width: "third", computed: "imc" },
     ],
   },
   {
@@ -597,7 +623,7 @@ export const FORM_SECTIONS: FormSection[] = [
   },
   {
     id: "seguranca",
-    title: "Segurança / amor e aceitação / gregária",
+    title: "Segurança/amor e aceitação gregária",
     fields: [
       {
         key: "comportamento",
@@ -668,11 +694,31 @@ export const FORM_SECTIONS: FormSection[] = [
     ],
   },
   {
+    id: "escalas",
+    title: "Escalas",
+    subtitle:
+      "Aplique só as escalas que o seu serviço usa para este paciente — os resultados entram na evolução",
+    fields: [{ key: "escalas", label: "Escalas aplicadas", type: "scales" }],
+  },
+  {
+    id: "plano_cuidado",
+    title: "Diagnósticos e intervenções",
+    subtitle: "Diagnósticos NANDA-I com intervenções NIC e aprazamento",
+    fields: [{ key: "careplan", label: "Plano de cuidado", type: "careplan" }],
+  },
+  {
+    id: "evolucao",
+    title: "Evolução",
+    subtitle: "Texto montado automaticamente a partir do que você preencheu — ajuste à vontade",
+    fields: [
+      { key: "evolucao_gerada", label: "Evolução de enfermagem", type: "textarea", width: "full" },
+    ],
+  },
+  {
     id: "extras",
-    title: "Anotações, evolução e plano",
+    title: "Anotações e assinatura",
     fields: [
       { key: "anotacoes_extras", label: "Anotações extras", type: "textarea", width: "full" },
-      { key: "evolucao", label: "Evolução de enfermagem", type: "textarea", width: "full" },
       {
         key: "diagnosticos_nanda",
         label: "Diagnósticos (NANDA-I)",
@@ -683,19 +729,39 @@ export const FORM_SECTIONS: FormSection[] = [
       { key: "intervencoes_nic", label: "Intervenções (NIC)", type: "textarea", width: "full" },
       { key: "enfermeiro_nome", label: "Enfermeiro(a)", type: "text", width: "third" },
       { key: "coren", label: "COREN", type: "text", width: "third" },
-      { key: "assinatura_data", label: "Data", type: "date", width: "third" },
+      { key: "assinatura_data", label: "Data", type: "date", width: "third", personal: true },
     ],
   },
 ];
 
-export type FormData = Record<string, string | string[]>;
+export type FormValue = string | string[] | ScaleValue | CarePlanSet[] | Record<string, ScaleValue>;
+
+export type FormData = Record<string, FormValue>;
 
 export function emptyFormData(): FormData {
   const d: FormData = {};
   for (const s of FORM_SECTIONS) {
     for (const f of s.fields) {
-      d[f.key] = f.type === "chips" ? [] : "";
+      if (f.computed) continue;
+      if (f.type === "chips" || f.type === "careplan") d[f.key] = [];
+      else if (f.type === "scale" || f.type === "scales") d[f.key] = {};
+      else d[f.key] = "";
     }
   }
   return d;
 }
+
+/** Tipos que sao sempre avaliacao do paciente, nunca resposta padrao. */
+const TIPOS_POR_PACIENTE: FieldType[] = ["scale", "scales", "careplan"];
+
+const podeSerPadrao = (f: FormField) =>
+  !f.personal && !f.computed && !TIPOS_POR_PACIENTE.includes(f.type);
+
+/** Secoes exibidas na tela de respostas padrao, ja sem os campos do paciente. */
+export const DEFAULTABLE_SECTIONS: FormSection[] = FORM_SECTIONS.filter((s) => !s.personal)
+  .map((s) => ({ ...s, fields: s.fields.filter(podeSerPadrao) }))
+  .filter((s) => s.fields.length > 0);
+
+export const DEFAULTABLE_KEYS = new Set(
+  DEFAULTABLE_SECTIONS.flatMap((s) => s.fields.map((f) => f.key)),
+);

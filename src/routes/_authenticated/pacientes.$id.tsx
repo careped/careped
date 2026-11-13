@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { ArrowLeft, ArrowRight, Check, List, Loader2, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, List, Loader2, Sparkles } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 
@@ -9,16 +9,30 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useAutosave } from "@/hooks/use-autosave";
 import { getPatient, savePatient } from "@/lib/api";
+import { buildEvolution } from "@/lib/evolution";
 import { mergeDefaults } from "@/lib/form-data";
 import { emptyFormData, FORM_SECTIONS, type FormData } from "@/lib/form-schema";
 import { cn } from "@/lib/utils";
 
+const DESCRICAO = "Registre anamnese, exame físico, escalas e evolução do paciente.";
+
 export const Route = createFileRoute("/_authenticated/pacientes/$id")({
+  head: () => ({
+    meta: [
+      { title: "Ficha do paciente: CarePed" },
+      { name: "description", content: DESCRICAO },
+      { property: "og:title", content: "Ficha do paciente: CarePed" },
+      { property: "og:description", content: DESCRICAO },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: EditorPaciente,
 });
 
 function preenchido(v: unknown) {
   if (Array.isArray(v)) return v.length > 0;
+  if (v && typeof v === "object") return Object.keys(v).length > 0;
   return v !== undefined && v !== null && v !== "";
 }
 
@@ -61,6 +75,25 @@ function EditorPaciente() {
   const atual = FORM_SECTIONS[etapa];
   const progresso = Math.round(((etapa + 1) / total) * 100);
   const ultima = etapa === total - 1;
+
+  const naEvolucao = atual.id === "evolucao";
+  const textoEvolucao = useMemo(() => buildEvolution(dados), [dados]);
+
+  const gerarEvolucao = () => {
+    const atualTexto = (dados.evolucao_gerada as string) || "";
+    if (atualTexto && !window.confirm("Substituir o texto atual pela evolução gerada?")) return;
+    setDados({ ...dados, evolucao_gerada: textoEvolucao });
+    toast.success("Evolução gerada, ajuste à vontade");
+  };
+
+  const copiarEvolucao = async () => {
+    try {
+      await navigator.clipboard.writeText((dados.evolucao_gerada as string) || textoEvolucao);
+      toast.success("Evolução copiada");
+    } catch {
+      toast.error("Não foi possível copiar");
+    }
+  };
 
   const aplicarPadroes = () => {
     const { merged, count } = mergeDefaults(dados, padroes);
@@ -173,6 +206,21 @@ function EditorPaciente() {
           <h2 className="font-display text-xl text-primary sm:text-2xl">{atual.title}</h2>
           {atual.subtitle ? (
             <p className="mt-1 text-sm text-muted-foreground">{atual.subtitle}</p>
+          ) : null}
+          {naEvolucao ? (
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button size="sm" onClick={gerarEvolucao} className="rounded-full">
+                <Sparkles className="h-3.5 w-3.5" /> Gerar evolução
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => void copiarEvolucao()}
+                className="rounded-full"
+              >
+                <Copy className="h-3.5 w-3.5" /> Copiar evolução
+              </Button>
+            </div>
           ) : null}
         </header>
 

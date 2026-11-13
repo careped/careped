@@ -8,6 +8,7 @@ import {
   useRouter,
   HeadContent,
   Scripts,
+  type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
@@ -15,7 +16,7 @@ import appCss from "../styles.css?url";
 import { Toaster } from "@/components/ui/sonner";
 
 const DESCRICAO =
-  "CarePed digitaliza o instrumento de coleta de dados de enfermagem em pediatria: preenchimento rápido, respostas padrão configuráveis e acesso offline.";
+  "CarePed digitaliza o instrumento de coleta de dados de enfermagem em pediatria: preenchimento rápido, escalas clínicas, evolução automática e acesso offline.";
 
 function NotFoundComponent() {
   return (
@@ -39,7 +40,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -77,9 +78,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "CarePed — Coleta de dados de enfermagem em pediatria" },
+      { title: "CarePed: coleta de dados de enfermagem em pediatria" },
       { name: "description", content: DESCRICAO },
-      { name: "theme-color", content: "#0c4a6e" },
+      { name: "theme-color", content: "#B7ABD3" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { name: "apple-mobile-web-app-title", content: "CarePed" },
       { name: "apple-mobile-web-app-status-bar-style", content: "default" },
@@ -92,6 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:description", content: DESCRICAO },
     ],
     links: [
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "icon", href: "/icons/icon-192.png", type: "image/png" },

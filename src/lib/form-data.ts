@@ -1,7 +1,10 @@
-import type { FormData } from "./form-schema";
+import { DEFAULTABLE_KEYS, type ComputedFieldId, type FormData } from "./form-schema";
 
-const vazio = (v: FormData[string] | undefined) =>
-  Array.isArray(v) ? v.length === 0 : !v || v.trim() === "";
+const vazio = (v: FormData[string] | undefined) => {
+  if (Array.isArray(v)) return v.length === 0;
+  if (v && typeof v === "object") return Object.keys(v).length === 0;
+  return !v || v.trim() === "";
+};
 
 /** Campos que a lista de pacientes exibe, derivados da ficha. */
 export function summarize(data: FormData) {
@@ -18,11 +21,29 @@ export function summarize(data: FormData) {
   };
 }
 
+/**
+ * IMC = peso (kg) / estatura (m)^2. Derivado, nunca salvo: peso e estatura mudam
+ * a cada aferição e um IMC gravado ficaria desatualizado em silêncio.
+ */
+export function calcularIMC(data: FormData): string {
+  const num = (k: string) => Number(String(data[k] ?? "").replace(",", "."));
+  const peso = num("peso");
+  const estaturaCm = num("estatura");
+  if (!(peso > 0) || !(estaturaCm > 0)) return "";
+  const metros = estaturaCm / 100;
+  return (peso / (metros * metros)).toFixed(2);
+}
+
+export const COMPUTED_FIELDS: Record<ComputedFieldId, (data: FormData) => string> = {
+  imc: calcularIMC,
+};
+
 /** Preenche com os padrões do usuário só o que ainda está vazio na ficha. */
 export function mergeDefaults(data: FormData, defaults: FormData) {
   const merged = { ...data };
   let count = 0;
   for (const [key, padrao] of Object.entries(defaults)) {
+    if (!DEFAULTABLE_KEYS.has(key)) continue;
     if (vazio(merged[key]) && !vazio(padrao)) {
       merged[key] = padrao;
       count++;

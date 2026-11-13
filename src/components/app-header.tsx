@@ -1,7 +1,8 @@
 import { UserButton } from "@clerk/tanstack-react-start";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Activity, Settings, Users } from "lucide-react";
+import { Calculator, Settings, Users } from "lucide-react";
 
+import carepedLogo from "@/assets/careped-logo.png";
 import { cn } from "@/lib/utils";
 
 export function AppHeader() {
@@ -20,23 +21,21 @@ export function AppHeader() {
         )}
       >
         <Icon className="h-4 w-4" />
-        {label}
+        <span className="hidden sm:inline">{label}</span>
       </Link>
     );
   };
 
   return (
     <header className="sticky top-0 z-20 border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
         <Link to="/pacientes" className="flex items-center gap-2">
-          <div className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground">
-            <Activity className="h-4 w-4" />
-          </div>
-          <span className="font-display text-xl text-primary">CarePed</span>
+          <img src={carepedLogo} alt="CarePed" className="h-auto w-28 shrink-0 sm:w-40" />
         </Link>
 
         <nav className="flex items-center gap-1.5">
           {navItem("/pacientes", "Pacientes", Users)}
+          {navItem("/calculadoras", "Calculadoras", Calculator)}
           {navItem("/padroes", "Padrões", Settings)}
         </nav>
 

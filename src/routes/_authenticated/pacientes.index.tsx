@@ -18,7 +18,19 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createPatient, deletePatient, listPatients, type PatientRow } from "@/lib/api";
 
+const DESCRICAO = "Organize as fichas e avaliações dos seus pacientes pediátricos.";
+
 export const Route = createFileRoute("/_authenticated/pacientes/")({
+  head: () => ({
+    meta: [
+      { title: "Pacientes: CarePed" },
+      { name: "description", content: DESCRICAO },
+      { property: "og:title", content: "Pacientes: CarePed" },
+      { property: "og:description", content: DESCRICAO },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: ListaPacientes,
 });
 
@@ -113,7 +125,7 @@ function ListaPacientes() {
               key={p.id}
               className="group relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-sm transition-all hover:border-brand/60 hover:shadow-md"
             >
-              <Link to="/pacientes/$id" params={{ id: p.id }} className="block">
+              <Link to="/pacientes/$id" params={{ id: p.id }} className="block pr-10">
                 <div className="flex items-start gap-3">
                   <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-soft text-primary">
                     <UserRound className="h-5 w-5" />
@@ -133,7 +145,7 @@ function ListaPacientes() {
               <AlertDialog>
                 <AlertDialogTrigger asChild>
                   <button
-                    className="absolute right-3 top-3 rounded-full p-1.5 text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100"
+                    className="absolute right-3 top-3 z-10 rounded-full p-1.5 text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-focus-within:opacity-100 group-hover:opacity-100"
                     aria-label={`Remover ${p.name}`}
                   >
                     <Trash2 className="h-4 w-4" />

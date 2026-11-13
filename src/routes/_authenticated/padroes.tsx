@@ -8,9 +8,21 @@ import { SaveBadge } from "@/components/save-badge";
 import { Button } from "@/components/ui/button";
 import { useAutosave } from "@/hooks/use-autosave";
 import { getDefaults, saveDefaults } from "@/lib/api";
-import { emptyFormData, type FormData } from "@/lib/form-schema";
+import { DEFAULTABLE_SECTIONS, emptyFormData, type FormData } from "@/lib/form-schema";
+
+const DESCRICAO = "Configure suas respostas padrão para agilizar avaliações de enfermagem.";
 
 export const Route = createFileRoute("/_authenticated/padroes")({
+  head: () => ({
+    meta: [
+      { title: "Respostas padrão: CarePed" },
+      { name: "description", content: DESCRICAO },
+      { property: "og:title", content: "Respostas padrão: CarePed" },
+      { property: "og:description", content: DESCRICAO },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: PaginaPadroes,
 });
 
@@ -46,8 +58,9 @@ function PaginaPadroes() {
           <h1 className="font-display text-4xl text-primary">Configurações</h1>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
             Defina respostas que você usa com frequência. Em cada novo paciente, toque em{" "}
-            <strong>Aplicar padrões</strong> para preencher tudo de uma vez — só os campos vazios
-            são afetados.
+            <strong>Aplicar padrões</strong> para preencher tudo de uma vez, e só os campos vazios
+            são afetados. Dados do paciente (identificação, internamento, sinais vitais,
+            antropometria, escalas e plano de cuidado) não entram aqui: variam a cada ficha.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -65,7 +78,7 @@ function PaginaPadroes() {
         </div>
       </div>
 
-      <PatientForm value={dados} onChange={setDados} />
+      <PatientForm value={dados} onChange={setDados} sections={DEFAULTABLE_SECTIONS} />
     </main>
   );
 }

@@ -1,6 +1,12 @@
 import { useMemo } from "react";
-import type { FormData, FormField, FormSection } from "@/lib/form-schema";
+import type { FormData, FormField, FormSection, FormValue } from "@/lib/form-schema";
 import { FORM_SECTIONS } from "@/lib/form-schema";
+import { getScale, type ScaleValue } from "@/lib/scales";
+import type { CarePlanSet } from "@/lib/careplan";
+import { ScaleField } from "@/components/scale-field";
+import { ScalesField } from "@/components/scales-field";
+import { CarePlanField } from "@/components/careplan-field";
+import { COMPUTED_FIELDS } from "@/lib/form-data";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -39,12 +45,14 @@ export function PatientForm({
 }: Props) {
   const allIds = useMemo(() => sections.map((s) => s.id), [sections]);
 
-  const update = (key: string, v: string | string[]) => onChange({ ...value, [key]: v });
+  const update = (key: string, v: FormValue) => onChange({ ...value, [key]: v });
 
   const renderField = (f: FormField) => {
     const v = value[f.key];
     const w = widthClass[f.width ?? "full"];
+    const simpleType = f.type !== "scale" && f.type !== "scales" && f.type !== "careplan";
     const defaultHint =
+      simpleType &&
       showDefaultHints &&
       defaults &&
       defaults[f.key] &&
@@ -62,6 +70,23 @@ export function PatientForm({
         ) : null}
       </div>
     );
+
+    if (f.computed) {
+      const calculado = COMPUTED_FIELDS[f.computed](value);
+      return (
+        <div key={f.key} className={w}>
+          {labelEl}
+          <Input
+            id={f.key}
+            value={calculado}
+            readOnly
+            tabIndex={-1}
+            placeholder="Calculado automaticamente"
+            className="bg-muted/60 text-muted-foreground"
+          />
+        </div>
+      );
+    }
 
     if (f.type === "text" || f.type === "number" || f.type === "date") {
       return (
@@ -146,6 +171,42 @@ export function PatientForm({
               );
             })}
           </div>
+        </div>
+      );
+    }
+
+    if (f.type === "scale") {
+      const scale = f.scaleId ? getScale(f.scaleId) : undefined;
+      if (!scale) return null;
+      return (
+        <div key={f.key} className="col-span-12">
+          <ScaleField
+            scale={scale}
+            value={(v as ScaleValue) ?? {}}
+            onChange={(next) => update(f.key, next)}
+          />
+        </div>
+      );
+    }
+
+    if (f.type === "scales") {
+      return (
+        <div key={f.key} className="col-span-12">
+          <ScalesField
+            value={(v as Record<string, ScaleValue>) ?? {}}
+            onChange={(next) => update(f.key, next)}
+          />
+        </div>
+      );
+    }
+
+    if (f.type === "careplan") {
+      return (
+        <div key={f.key} className="col-span-12">
+          <CarePlanField
+            value={(v as CarePlanSet[]) ?? []}
+            onChange={(next) => update(f.key, next)}
+          />
         </div>
       );
     }

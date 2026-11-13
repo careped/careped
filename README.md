@@ -15,6 +15,7 @@ Trabalho de Conclusão de Curso — Ciência da Computação, UFCG.
 | UI | Tailwind CSS v4 + shadcn/ui (Radix) |
 | Autenticação | Clerk (`@clerk/tanstack-react-start`), interface em pt-BR |
 | Banco | Postgres na Neon, acessado pelo driver HTTP `@neondatabase/serverless` |
+| Escalas e plano | Escalas clínicas pontuadas, diagnósticos NANDA-I e evolução gerada da ficha |
 | Deploy | Vercel (plano free), via preset `vercel` do Nitro |
 | PWA | `manifest.webmanifest` + service worker próprio (`public/sw.js`) |
 
@@ -32,28 +33,41 @@ bun run dev            # http://localhost:8080
 
 ### Variáveis de ambiente
 
+O jeito rápido é usar a CLI da Neon, que escreve `DATABASE_URL`,
+`DATABASE_URL_UNPOOLED` e as chaves guardadas no projeto direto no `.env`:
+
+```sh
+neon login
+neon deploy
+```
+
 | Variável | Onde pegar |
 | --- | --- |
-| `DATABASE_URL` | Neon → Connection string (use o host com `-pooler`, `sslmode=require`) |
-| `VITE_CLERK_PUBLISHABLE_KEY` | Clerk → API Keys |
-| `CLERK_SECRET_KEY` | Clerk → API Keys (**nunca** commitar) |
+| `DATABASE_URL` | Neon, string com `-pooler` (é a que a aplicação usa) |
+| `DATABASE_URL_UNPOOLED` | Neon, conexão direta, usada só para aplicar o esquema |
+| `VITE_CLERK_PUBLISHABLE_KEY` | Clerk, API Keys (o `neon deploy` pode escrever como `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, e os dois nomes funcionam) |
+| `CLERK_SECRET_KEY` | Clerk, API Keys (nunca commitar) |
 | `VITE_CLERK_SIGN_IN_URL` | `/entrar` |
 | `VITE_CLERK_SIGN_UP_URL` | `/cadastrar` |
 
 ### Banco
 
-Rode uma vez o conteúdo de [`db/schema.sql`](db/schema.sql) no SQL Editor da Neon.
-São duas tabelas: `patients` (uma ficha por paciente, respostas em `JSONB`) e
-`user_defaults` (as respostas padrão de cada enfermeiro).
+```sh
+bun run db:push
+```
+
+Aplica [`db/schema.sql`](db/schema.sql) pela conexão direta. São duas tabelas:
+`patients` (uma ficha por paciente, respostas em `JSONB`) e `user_defaults`
+(as respostas padrão de cada enfermeiro).
 
 ## Deploy na Vercel
 
-1. Importe o repositório na Vercel. Framework preset: **Other** — o build já escreve
-   em `.vercel/output` (Build Output API v3), então não configure "Output Directory".
-2. Build command: `bun run build`. Install command: `bun install`.
-3. Cadastre as cinco variáveis acima em *Settings → Environment Variables*
-   (as `VITE_*` também precisam existir em build time).
-4. No Clerk, adicione o domínio de produção em *Domains* e troque as chaves de
+1. Importe o repositório na Vercel. O [`vercel.json`](vercel.json) já fixa o preset
+   (nenhum framework), o install e o build, então o que estiver marcado no painel
+   não importa. O build escreve em `.vercel/output` (Build Output API v3).
+2. Cadastre as variáveis acima em *Settings, Environment Variables*. As `VITE_*`
+   (ou `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`) precisam existir também em build time.
+3. No Clerk, adicione o domínio de produção em *Domains* e troque as chaves de
    `pk_test`/`sk_test` para as de produção.
 
 ## Scripts
@@ -61,8 +75,11 @@ São duas tabelas: `patients` (uma ficha por paciente, respostas em `JSONB`) e
 ```bash
 bun run dev        # servidor de desenvolvimento
 bun run build      # build de produção (.vercel/output)
+bun run preview    # build e execução local em modo produção
+bun run db:push    # aplica db/schema.sql na Neon
 bun run typecheck  # tsc --noEmit
 bun run lint       # eslint
+bun test           # testes das funções puras (IMC, padrões, evolução)
 bun run format     # prettier --write .
 ```
 
@@ -75,4 +92,5 @@ mostra `public/offline.html`.
 > **Limite conhecido:** edição de ficha offline ainda não é suportada — o salvamento
 > automático precisa de rede. Fila offline com sincronização é o próximo passo natural.
 
-Os ícones são gerados por script, sem dependência de imagem binária externa.
+Os ícones saem da marca do logo por `node scripts/gen-icons.mjs`, sem dependência
+de biblioteca de imagem.

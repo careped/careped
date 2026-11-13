@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { sql } from "./db.server";
 import { summarize } from "./form-data";
+import { DEFAULTABLE_KEYS } from "./form-schema";
 import type { FormData } from "./form-schema";
 
 export interface PatientRow {
@@ -15,7 +16,9 @@ export interface PatientRow {
   updated_at: string | Date;
 }
 
-const formData = z.record(z.string(), z.union([z.string(), z.array(z.string())]));
+// A ficha guarda texto, listas, escalas e plano de cuidado: o formato de cada
+// campo e responsabilidade do schema do formulario, aqui so garantimos um objeto.
+const formData = z.record(z.string(), z.unknown());
 const patientId = z.object({ id: z.string().uuid() });
 
 async function requireUser() {
@@ -98,8 +101,12 @@ export const saveDefaults = createServerFn({ method: "POST" })
   .validator(z.object({ data: formData }))
   .handler(async ({ data: { data } }) => {
     const userId = await requireUser();
+    // Dados do paciente nunca viram padrao, mesmo que cheguem do cliente.
+    const limpo = Object.fromEntries(
+      Object.entries(data).filter(([key]) => DEFAULTABLE_KEYS.has(key)),
+    );
     await sql`
-      INSERT INTO user_defaults (user_id, data) VALUES (${userId}, ${JSON.stringify(data)}::jsonb)
+      INSERT INTO user_defaults (user_id, data) VALUES (${userId}, ${JSON.stringify(limpo)}::jsonb)
       ON CONFLICT (user_id) DO UPDATE SET data = EXCLUDED.data, updated_at = now()
     `;
     return { ok: true };
