@@ -66,7 +66,6 @@ db/schema.sql         estrutura do banco
 public/               manifesto, service worker, ícones
 scripts/              utilitários (esquema, geração de ícones)
 docs/                 esta documentação
-artigo/               o artigo do TCC
 ```
 
 ## Tarefas comuns
