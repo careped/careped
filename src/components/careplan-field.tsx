@@ -160,9 +160,12 @@ function CareSetCard({
                 {set.interventions.map((iv) => (
                   <div
                     key={iv.text}
-                    className="flex items-center gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2"
+                    className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-muted/30 px-3 py-2"
                   >
-                    <p className="min-w-0 flex-1 text-sm text-foreground">{iv.text}</p>
+                    {/* No celular o texto ocupa a linha inteira e os controles descem. */}
+                    <p className="w-full min-w-0 text-sm text-foreground sm:w-auto sm:flex-1">
+                      {iv.text}
+                    </p>
                     <select
                       value={iv.schedule}
                       onChange={(e) =>
@@ -172,7 +175,7 @@ function CareSetCard({
                           ),
                         })
                       }
-                      className="h-8 shrink-0 rounded-md border border-border bg-card px-2 text-xs text-foreground"
+                      className="h-8 min-w-0 flex-1 rounded-md border border-border bg-card px-2 text-xs text-foreground sm:flex-none"
                       aria-label="Aprazamento"
                     >
                       {APRAZAMENTOS.map((a) => (

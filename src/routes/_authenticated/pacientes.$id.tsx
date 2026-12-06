@@ -202,7 +202,9 @@ function EditorPaciente() {
 
       <section className="rounded-2xl border border-border bg-card p-5 shadow-sm sm:p-6">
         <header className="mb-5">
-          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">{atual.id}</p>
+          <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
+            Seção {etapa + 1} de {total}
+          </p>
           <h2 className="font-display text-xl text-primary sm:text-2xl">{atual.title}</h2>
           {atual.subtitle ? (
             <p className="mt-1 text-sm text-muted-foreground">{atual.subtitle}</p>
