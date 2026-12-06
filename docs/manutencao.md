@@ -147,6 +147,18 @@ SQL da Neon.
 Na prática, mudanças no instrumento quase nunca exigem mexer no banco, porque
 as respostas ficam em JSONB.
 
+### Atualizar o guia de uso
+
+O guia em PDF é gerado de `docs/guia-de-uso.html`. Edite o HTML e rode:
+
+```bash
+node scripts/html-para-pdf.mjs docs/guia-de-uso.html docs/guia-de-uso.pdf
+```
+
+O script precisa do Chrome instalado e sobe o navegador pelo protocolo de
+depuração. Não use `--print-to-pdf` direto pela linha de comando: ele trunca o
+documento. As capturas de tela ficam em `docs/imagens/`.
+
 ### Trocar os ícones ou a identidade visual
 
 Os ícones do PWA são gerados a partir do logo:

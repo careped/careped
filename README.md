@@ -35,7 +35,7 @@ Trabalho de Conclusão de Curso, Ciência da Computação, UFCG.
 | [docs/implantacao.md](docs/implantacao.md) | subir do zero, variáveis de ambiente, problemas comuns |
 | [docs/manutencao.md](docs/manutencao.md) | como fazer as alterações mais prováveis |
 
-Para usar o aplicativo, veja o [guia de instalação e uso](docs/guia-de-uso.md).
+Para usar o aplicativo, veja o [guia de instalação e uso](docs/guia-de-uso.pdf).
 
 ## Tecnologias
 
