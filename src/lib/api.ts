@@ -11,7 +11,6 @@ export interface PatientRow {
   id: string;
   name: string;
   bed: string | null;
-  medical_record_no: string | null;
   /** O driver devolve `Date`; a serialização da server function pode entregar string. */
   updated_at: string | Date;
 }
@@ -30,7 +29,7 @@ async function requireUser() {
 export const listPatients = createServerFn({ method: "GET" }).handler(async () => {
   const userId = await requireUser();
   const rows = await sql`
-    SELECT id, name, bed, medical_record_no, updated_at
+    SELECT id, name, bed, updated_at
       FROM patients
      WHERE user_id = ${userId}
      ORDER BY updated_at DESC
@@ -82,7 +81,6 @@ export const savePatient = createServerFn({ method: "POST" })
          SET data = ${JSON.stringify(data)}::jsonb,
              name = ${s.name},
              bed = ${s.bed},
-             medical_record_no = ${s.medicalRecordNo},
              birth_date = ${s.birthDate},
              sex = ${s.sex},
              updated_at = now()

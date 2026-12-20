@@ -1,15 +1,25 @@
 import { expect, test } from "bun:test";
 
-import { calcularIMC, mergeDefaults, summarize } from "./form-data";
+import { calcularIMC, iniciais, mergeDefaults, summarize } from "./form-data";
 
 test("summarize usa o nome da ficha e ignora campos em branco", () => {
-  expect(summarize({ nome: "  Ana  ", leito: "  ", prontuario: "123" })).toEqual({
-    name: "Ana",
+  expect(summarize({ nome: "  A. S.  ", leito: "  ", sexo: "Feminino" })).toEqual({
+    name: "A. S.",
     bed: null,
-    medicalRecordNo: "123",
     birthDate: null,
-    sex: null,
+    sex: "Feminino",
   });
+});
+
+test("iniciais reduz o nome completo e descarta os conectivos", () => {
+  expect(iniciais("Maria Letícia Henriques Dias Carneiro")).toBe("M. L. H. D. C.");
+  expect(iniciais("joão de souza e silva")).toBe("J. S. S.");
+  expect(iniciais("  Ana  ")).toBe("A.");
+});
+
+test("iniciais é idempotente, então reaplicar no campo não corrompe o valor", () => {
+  expect(iniciais("M. L. H. D. C.")).toBe("M. L. H. D. C.");
+  expect(iniciais("")).toBe("");
 });
 
 test("summarize cai para 'Sem nome' quando a ficha não tem nome", () => {

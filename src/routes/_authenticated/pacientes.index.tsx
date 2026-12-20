@@ -71,7 +71,7 @@ function ListaPacientes() {
 
   const termo = busca.toLowerCase();
   const filtrados = pacientes.filter((p) =>
-    [p.name, p.bed, p.medical_record_no].some((v) => (v ?? "").toLowerCase().includes(termo)),
+    [p.name, p.bed].some((v) => (v ?? "").toLowerCase().includes(termo)),
   );
 
   return (
@@ -79,9 +79,6 @@ function ListaPacientes() {
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h1 className="font-display text-4xl text-primary">Pacientes</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Crianças de 28 dias até 11 anos, 11 meses e 29 dias.
-          </p>
         </div>
         <Button onClick={criar} disabled={criando} size="lg" className="rounded-full">
           {criando ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
@@ -94,7 +91,7 @@ function ListaPacientes() {
         <Input
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
-          placeholder="Buscar por nome, leito ou prontuário"
+          placeholder="Buscar por iniciais ou leito"
           className="pl-9"
         />
       </div>
@@ -110,7 +107,7 @@ function ListaPacientes() {
           <p className="mt-1 text-sm text-muted-foreground">
             {pacientes.length === 0
               ? "Crie o primeiro para começar a registrar a ficha."
-              : "Tente outro nome, leito ou número de prontuário."}
+              : "Tente outras iniciais ou outro leito."}
           </p>
           {pacientes.length === 0 ? (
             <Button onClick={criar} disabled={criando} className="mt-4 rounded-full">
@@ -134,7 +131,6 @@ function ListaPacientes() {
                     <p className="truncate font-medium text-foreground">{p.name}</p>
                     <p className="mt-1 text-xs text-muted-foreground">
                       {p.bed ? `Leito ${p.bed}` : "Sem leito"}
-                      {p.medical_record_no ? ` · #${p.medical_record_no}` : ""}
                     </p>
                   </div>
                 </div>

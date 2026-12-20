@@ -28,13 +28,18 @@ const ORDEM_NECESSIDADES: ReadonlyArray<readonly [id: string, rotulo: string]> =
   ["seguranca", "Segurança/amor e aceitação gregária"],
   ["comunicacao", "Comunicação"],
   ["imunologica", "Regulação imunológica"],
+  ["hormonal", "Regulação hormonal"],
+  ["dispositivos", "Dispositivos"],
   ["sinais_vitais", "Sinais vitais/antropometria"],
 ];
 
 const texto = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
 const maiuscula = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
-const minuscula = (s: string) => (s ? s[0].toLowerCase() + s.slice(1) : s);
+// "Crise hipertensiva" -> "crise hipertensiva", mas "NAO" continua "NAO":
+// opcoes em caixa alta sao sigla ou enfase do instrumento, nao inicio de frase.
+const minuscula = (s: string) =>
+  !s || s === s.toUpperCase() ? s : s[0].toLowerCase() + s.slice(1);
 
 /** "2026-11-01" -> "01/11/2026". Datas livres passam intactas. */
 function dataBR(valor: string): string {
@@ -43,19 +48,24 @@ function dataBR(valor: string): string {
 }
 
 /**
- * Como cada campo aparece no texto:
- * - chips: só as opções marcadas, que já se explicam ("Sonolenta, Dificuldade para acordar");
+ * Todo campo entra no texto com o rótulo da pergunta a que responde. Sem ele a
+ * evolução ficava ambígua: "Comunicação: Verbais, Verbal" não dizia qual
+ * resposta era de qual pergunta (apontado na avaliação de usabilidade).
+ * - chips e textarea: rótulo + ": " + valor ("Compreende comandos: Verbais");
  * - radio: rótulo + opção ("Imunização completa");
  * - texto/número/data: rótulo + valor + unidade ("FR 17 rpm").
  */
 function trechoDoCampo(campo: FormField, dados: FormData): string {
   const bruto = campo.computed ? COMPUTED_FIELDS[campo.computed](dados) : dados[campo.key];
 
-  if (Array.isArray(bruto)) return bruto.join(", ");
+  if (Array.isArray(bruto)) {
+    return bruto.length > 0 ? `${campo.label}: ${bruto.join(", ")}` : "";
+  }
 
   const valor = texto(bruto);
   if (!valor) return "";
   if (campo.type === "radio") return `${campo.label} ${minuscula(valor)}`;
+  if (campo.type === "textarea") return `${campo.label}: ${valor}`;
 
   const exibido = campo.type === "date" ? dataBR(valor) : valor;
   return [campo.label, exibido, campo.suffix].filter(Boolean).join(" ");
@@ -68,7 +78,8 @@ function linhaDaSecao(secaoId: string, rotulo: string, dados: FormData): string 
   const trechos = secao.fields.map((f) => trechoDoCampo(f, dados)).filter(Boolean);
   if (trechos.length === 0) return "";
 
-  return `${rotulo}: ${maiuscula(trechos.join(", "))}.`;
+  // "; " entre campos porque cada trecho já usa vírgula entre as opções marcadas.
+  return `${rotulo}: ${maiuscula(trechos.join("; "))}.`;
 }
 
 /** Parágrafo de abertura: identificação, histórico e internamento em prosa. */
@@ -80,17 +91,18 @@ function abertura(dados: FormData): string {
   const idade = texto(dados.idade);
   const sexo = texto(dados.sexo);
   const leito = texto(dados.leito);
-  const prontuario = texto(dados.prontuario);
 
   if (nome) identificacao.push(nome);
   if (idade) identificacao.push(/^\d+$/.test(idade) ? `${idade} anos` : idade);
   if (sexo) identificacao.push(`sexo ${minuscula(sexo)}`);
   if (leito) identificacao.push(`leito ${leito}`);
-  if (prontuario) identificacao.push(`prontuário ${prontuario}`);
   if (identificacao.length > 0) partes.push(`${identificacao.join(", ")}.`);
 
+  const frase = (t: string) => (/[.!?]$/.test(t) ? t : `${t}.`);
   const historico = texto(dados.historico_texto);
-  if (historico) partes.push(/[.!?]$/.test(historico) ? historico : `${historico}.`);
+  if (historico) partes.push(frase(historico));
+  const obstetrico = texto(dados.historico_obstetrico);
+  if (obstetrico) partes.push(`Histórico obstétrico/neonatal: ${frase(obstetrico)}`);
 
   const admissao = texto(dados.data_admissao);
   const motivo = texto(dados.motivo_descricao);
@@ -106,6 +118,9 @@ function abertura(dados: FormData): string {
 
   const queixas = texto(dados.queixas_atuais);
   if (queixas) partes.push(`Queixas atuais: ${minuscula(queixas)}.`);
+
+  const obsInternamento = texto(dados.obs_internamento);
+  if (obsInternamento) partes.push(`Observações: ${frase(obsInternamento)}`);
 
   return partes.join(" ");
 }

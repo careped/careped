@@ -134,7 +134,7 @@ SQL pela liberdade de evoluir o instrumento sem migração de esquema. Enquanto 
 instrumento ainda estava sendo refinado junto à equipe de enfermagem, essa
 liberdade valia mais.
 
-Os poucos campos usados em listagem e busca (nome, leito, prontuário, data de
+Os poucos campos usados em listagem e busca (iniciais do nome, leito, data de
 nascimento, sexo) são **derivados** do documento pela função `summarize()` em
 `src/lib/form-data.ts` e gravados também em colunas próprias a cada escrita.
 São cópias para consulta, e o documento JSONB continua sendo a fonte da verdade.

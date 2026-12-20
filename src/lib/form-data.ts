@@ -15,11 +15,29 @@ export function summarize(data: FormData) {
   return {
     name: texto("nome") ?? "Sem nome",
     bed: texto("leito"),
-    medicalRecordNo: texto("prontuario"),
     birthDate: texto("data_nasc"),
     sex: texto("sexo"),
   };
 }
+
+/** Conectivos que não entram nas iniciais: "Maria de Souza" -> "M. S.". */
+const PARTICULAS = new Set(["de", "da", "do", "das", "dos", "e", "di", "du", "del", "van", "von"]);
+
+/**
+ * Reduz um nome completo às iniciais. O nome por extenso identifica a criança e
+ * não pode chegar ao banco: a ficha converte no próprio campo, ao sair dele.
+ * Idempotente, então reaplicar a "M. L. C." devolve "M. L. C.".
+ */
+export function iniciais(nome: string): string {
+  const partes = nome
+    .split(/[\s.]+/)
+    .filter(Boolean)
+    .filter((p) => !PARTICULAS.has(p.toLowerCase()));
+  if (partes.length === 0) return "";
+  return partes.map((p) => `${p[0].toUpperCase()}.`).join(" ");
+}
+
+export const TRANSFORMS = { iniciais } as const;
 
 /**
  * IMC = peso (kg) / estatura (m)^2. Derivado, nunca salvo: peso e estatura mudam

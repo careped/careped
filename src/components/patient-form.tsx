@@ -6,7 +6,7 @@ import type { CarePlanSet } from "@/lib/careplan";
 import { ScaleField } from "@/components/scale-field";
 import { ScalesField } from "@/components/scales-field";
 import { CarePlanField } from "@/components/careplan-field";
-import { COMPUTED_FIELDS } from "@/lib/form-data";
+import { COMPUTED_FIELDS, TRANSFORMS } from "@/lib/form-data";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
@@ -98,6 +98,14 @@ export function PatientForm({
               type={f.type === "number" ? "number" : f.type === "date" ? "date" : "text"}
               value={(v as string) ?? ""}
               onChange={(e) => update(f.key, e.target.value)}
+              onBlur={
+                f.transform
+                  ? (e) => {
+                      const normalizado = TRANSFORMS[f.transform!](e.target.value);
+                      if (normalizado !== e.target.value) update(f.key, normalizado);
+                    }
+                  : undefined
+              }
               placeholder={f.placeholder}
               className={cn(f.suffix && "pr-12")}
               step={f.type === "number" ? "any" : undefined}
