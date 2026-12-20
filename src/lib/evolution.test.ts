@@ -74,3 +74,8 @@ test("seções sem nada marcado não aparecem", () => {
 test("ficha vazia não gera texto", () => {
   expect(buildEvolution({})).toBe("");
 });
+
+test("iniciais que terminam em ponto nao produzem ponto dobrado na abertura", () => {
+  expect(buildEvolution({ nome: "M. L. C." })).toBe("M. L. C.");
+  expect(buildEvolution({ nome: "M. L. C.", leito: "4" })).toBe("M. L. C., leito 4.");
+});
