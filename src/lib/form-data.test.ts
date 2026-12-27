@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 
-import { calcularIMC, iniciais, mergeDefaults, summarize } from "./form-data";
+import { calcularIMC, frase, iniciais, mergeDefaults, summarize } from "./form-data";
 
 test("summarize usa o nome da ficha e ignora campos em branco", () => {
   expect(summarize({ nome: "  A. S.  ", leito: "  ", sexo: "Feminino" })).toEqual({
@@ -58,4 +58,12 @@ test("mergeDefaults ignora dados do paciente salvos em padrões antigos", () => 
   expect(merged.peso).toBe("");
   expect(merged.higiene).toBe("Preservada");
   expect(count).toBe(1);
+});
+
+test("frase nao dobra o ponto de um texto que ja termina em pontuacao", () => {
+  // O diálogo de remoção e a abertura da evolução concatenam as iniciais,
+  // que ja terminam em ponto, ao fim de uma frase.
+  expect(frase("M. L. C.")).toBe("M. L. C.");
+  expect(frase("Novo paciente")).toBe("Novo paciente.");
+  expect(frase("Quem e voce?")).toBe("Quem e voce?");
 });

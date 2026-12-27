@@ -17,6 +17,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createPatient, deletePatient, listPatients, type PatientRow } from "@/lib/api";
+import { frase } from "@/lib/form-data";
 
 const DESCRICAO = "Organize as fichas e avaliações dos seus pacientes pediátricos.";
 
@@ -151,7 +152,7 @@ function ListaPacientes() {
                   <AlertDialogHeader>
                     <AlertDialogTitle>Remover paciente?</AlertDialogTitle>
                     <AlertDialogDescription>
-                      Esta ação é permanente e removerá toda a ficha de {p.name}.
+                      Esta ação é permanente e removerá toda a ficha de {frase(p.name)}
                     </AlertDialogDescription>
                   </AlertDialogHeader>
                   <AlertDialogFooter>

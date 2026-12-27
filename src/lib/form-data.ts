@@ -40,6 +40,13 @@ export function iniciais(nome: string): string {
 export const TRANSFORMS = { iniciais } as const;
 
 /**
+ * Fecha o texto com ponto, a não ser que ele já termine em pontuação. As
+ * iniciais terminam em ponto ("M. L. C."), e concatená-las a uma frase sem
+ * essa checagem produz ponto dobrado.
+ */
+export const frase = (t: string) => (/[.!?]$/.test(t) ? t : `${t}.`);
+
+/**
  * IMC = peso (kg) / estatura (m)^2. Derivado, nunca salvo: peso e estatura mudam
  * a cada aferição e um IMC gravado ficaria desatualizado em silêncio.
  */

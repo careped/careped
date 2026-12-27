@@ -8,7 +8,7 @@
 // narrativa clínica.
 
 import type { CarePlanSet } from "./careplan";
-import { COMPUTED_FIELDS } from "./form-data";
+import { COMPUTED_FIELDS, frase } from "./form-data";
 import { FORM_SECTIONS, type FormData, type FormField } from "./form-schema";
 import { getScale, scaleBand, scaleTotal } from "./scales";
 
@@ -96,8 +96,6 @@ function abertura(dados: FormData): string {
   if (idade) identificacao.push(/^\d+$/.test(idade) ? `${idade} anos` : idade);
   if (sexo) identificacao.push(`sexo ${minuscula(sexo)}`);
   if (leito) identificacao.push(`leito ${leito}`);
-  // As iniciais ja terminam em ponto ("M. L. C."), entao nao se acrescenta outro.
-  const frase = (t: string) => (/[.!?]$/.test(t) ? t : `${t}.`);
   if (identificacao.length > 0) partes.push(frase(identificacao.join(", ")));
 
   const historico = texto(dados.historico_texto);
