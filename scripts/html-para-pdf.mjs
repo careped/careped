@@ -9,9 +9,7 @@ import { join, resolve } from "node:path";
 const [entrada, saida] = process.argv.slice(2);
 const PORTA = 9333;
 const url = "file://" + resolve(entrada);
-const CHROME =
-  process.env.CHROME ??
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 
 // Sobe um Chrome proprio, isolado do navegador do usuario.
 const chrome = spawn(
@@ -35,7 +33,12 @@ async function pegar(caminho, metodo = "GET") {
 
 // Espera o Chrome subir.
 for (let i = 0; i < 40; i++) {
-  try { await pegar("/json/version"); break; } catch { await new Promise((r) => setTimeout(r, 250)); }
+  try {
+    await pegar("/json/version");
+    break;
+  } catch {
+    await new Promise((r) => setTimeout(r, 250));
+  }
 }
 
 const alvo = await pegar("/json/new?about:blank", "PUT");
