@@ -1,12 +1,32 @@
 // Gera PDF a partir de um HTML local usando o Chrome DevTools Protocol.
 // O flag --print-to-pdf da linha de comando trunca em 8 paginas nesta maquina;
 // o protocolo nao tem esse limite.
-import { writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { spawn } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
 
 const [entrada, saida] = process.argv.slice(2);
 const PORTA = 9333;
 const url = "file://" + resolve(entrada);
+const CHROME =
+  process.env.CHROME ??
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+
+// Sobe um Chrome proprio, isolado do navegador do usuario.
+const chrome = spawn(
+  CHROME,
+  [
+    "--headless=new",
+    `--remote-debugging-port=${PORTA}`,
+    `--user-data-dir=${mkdtempSync(join(tmpdir(), "careped-pdf-"))}`,
+    "--no-first-run",
+    "--allow-file-access-from-files",
+  ],
+  { stdio: "ignore" },
+);
+chrome.unref();
+process.on("exit", () => chrome.kill());
 
 async function pegar(caminho, metodo = "GET") {
   const r = await fetch(`http://127.0.0.1:${PORTA}${caminho}`, { method: metodo });

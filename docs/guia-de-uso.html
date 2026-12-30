@@ -6,7 +6,7 @@
     <style>
       @page {
         size: A4;
-        margin: 18mm 16mm 20mm 16mm;
+        margin: 13mm 14mm 14mm 14mm;
       }
 
       :root {
@@ -26,109 +26,101 @@
       body {
         margin: 0;
         font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 11.5pt;
-        line-height: 1.6;
+        font-size: 10pt;
+        line-height: 1.42;
         color: var(--tinta);
       }
 
       h1,
       h2,
       h3 {
-        line-height: 1.25;
+        line-height: 1.2;
         margin: 0;
-      }
-
-      h2 {
-        font-size: 17pt;
-        margin: 0 0 4mm;
-        padding-bottom: 2mm;
-        border-bottom: 2px solid var(--lilas);
-      }
-
-      h3 {
-        font-size: 13pt;
-        margin: 6mm 0 2mm;
-      }
-
-      p {
-        margin: 0 0 3mm;
-      }
-
-      ol,
-      ul {
-        margin: 0 0 3mm;
-        padding-left: 6mm;
-      }
-
-      li {
-        margin-bottom: 1.5mm;
-      }
-
-      /* ---------- capa ---------- */
-      .capa {
-        page-break-after: always;
-        text-align: center;
-        padding-top: 45mm;
-      }
-
-      .capa img {
-        width: 72mm;
-      }
-
-      .capa h1 {
-        font-size: 26pt;
-        margin: 10mm 0 3mm;
-      }
-
-      .capa .sub {
-        font-size: 13pt;
-        color: var(--tinta-fraca);
-        margin-bottom: 18mm;
-      }
-
-      .capa .endereco {
-        display: inline-block;
-        padding: 4mm 8mm;
-        background: var(--lilas-claro);
-        border-radius: 3mm;
-        font-size: 13pt;
-      }
-
-      .capa .endereco strong {
-        display: block;
-        font-size: 15pt;
-        margin-top: 1mm;
-      }
-
-      /* ---------- secoes ---------- */
-      section {
-        margin-bottom: 9mm;
       }
 
       /* Um titulo nunca fica sozinho no pe da pagina. */
       h2 {
+        font-size: 13.5pt;
+        margin: 0 0 2.5mm;
+        padding-bottom: 1.2mm;
+        border-bottom: 2px solid var(--lilas);
         break-after: avoid;
         page-break-after: avoid;
       }
 
       h3 {
+        font-size: 11pt;
+        margin: 3.5mm 0 1.2mm;
         break-after: avoid;
         page-break-after: avoid;
       }
 
+      p {
+        margin: 0 0 2mm;
+      }
+
       ol,
-      ul,
-      table {
+      ul {
+        margin: 0 0 2mm;
+        padding-left: 5mm;
         break-inside: avoid;
         page-break-inside: avoid;
+      }
+
+      li {
+        margin-bottom: 0.8mm;
+      }
+
+      /* ---------- cabecalho ---------- */
+      .topo {
+        display: flex;
+        align-items: center;
+        gap: 6mm;
+        border-bottom: 3px solid var(--lilas);
+        padding-bottom: 3mm;
+        margin-bottom: 5mm;
+      }
+
+      .topo img {
+        width: 34mm;
+      }
+
+      .topo h1 {
+        font-size: 16pt;
+      }
+
+      .topo .sub {
+        margin: 0.8mm 0 0;
+        font-size: 9.5pt;
+        color: var(--tinta-fraca);
+      }
+
+      .topo .endereco {
+        margin: 0 0 0 auto;
+        text-align: right;
+        font-size: 9pt;
+        color: var(--tinta-fraca);
+        line-height: 1.3;
+      }
+
+      .topo .endereco strong {
+        display: block;
+        font-size: 11.5pt;
+        color: var(--tinta);
+      }
+
+      /* ---------- secoes ---------- */
+      section {
+        margin-bottom: 5mm;
       }
 
       /* ---------- passos com imagem ---------- */
       .passo {
         display: flex;
-        gap: 6mm;
+        gap: 5mm;
         align-items: flex-start;
-        margin-bottom: 6mm;
+        margin-bottom: 3mm;
+        break-inside: avoid;
         page-break-inside: avoid;
       }
 
@@ -138,30 +130,33 @@
 
       .passo figure {
         margin: 0;
-        width: 52mm;
+        width: 32mm;
         flex-shrink: 0;
       }
 
       .passo figure img {
         width: 100%;
         border: 1px solid var(--borda);
-        border-radius: 2mm;
+        border-radius: 1.5mm;
       }
 
       figcaption {
-        font-size: 8.5pt;
+        font-size: 7pt;
+        line-height: 1.25;
         color: var(--tinta-fraca);
         text-align: center;
-        margin-top: 1.5mm;
+        margin-top: 1mm;
       }
 
       /* ---------- caixas ---------- */
       .nota,
       .atencao {
-        padding: 3mm 4mm;
-        border-radius: 2mm;
-        margin: 0 0 4mm;
-        font-size: 10.5pt;
+        padding: 2mm 3mm;
+        border-radius: 1.5mm;
+        margin: 0 0 2.5mm;
+        font-size: 9pt;
+        line-height: 1.38;
+        break-inside: avoid;
         page-break-inside: avoid;
       }
 
@@ -178,40 +173,22 @@
       .nota strong,
       .atencao strong {
         display: block;
-        margin-bottom: 1mm;
-      }
-
-      /* ---------- indice ---------- */
-      .sumario ol {
-        list-style: none;
-        padding: 0;
-        font-size: 12pt;
-      }
-
-      .sumario li {
-        padding: 2mm 0;
-        border-bottom: 1px dotted var(--borda);
-      }
-
-      .sumario .n {
-        display: inline-block;
-        width: 8mm;
-        color: var(--lilas);
-        font-weight: bold;
       }
 
       /* ---------- tabela ---------- */
       table {
         width: 100%;
         border-collapse: collapse;
-        font-size: 10.5pt;
-        margin-bottom: 4mm;
+        font-size: 9pt;
+        margin-bottom: 2.5mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       th,
       td {
         text-align: left;
-        padding: 2mm 3mm;
+        padding: 1.2mm 2.5mm;
         border-bottom: 1px solid var(--borda);
         vertical-align: top;
       }
@@ -222,84 +199,70 @@
 
       code {
         background: #f3f1f7;
-        padding: 0.5mm 1.5mm;
+        padding: 0.4mm 1.2mm;
         border-radius: 1mm;
-        font-size: 10pt;
+        font-size: 9pt;
       }
     </style>
   </head>
 
   <body>
     <!-- ============================ CAPA ============================ -->
-    <div class="capa">
+    <header class="topo">
       <img src="../public/logo-email.png" alt="CarePed" />
-      <h1>Guia de instalação e uso</h1>
-      <p class="sub">Coleta de dados de enfermagem em pediatria</p>
+      <div>
+        <h1>Guia de instalação e uso</h1>
+        <p class="sub">Coleta de dados de enfermagem em pediatria</p>
+      </div>
       <p class="endereco">
         Para acessar, abra no navegador:
         <strong>careped.vercel.app</strong>
       </p>
-    </div>
-
-    <!-- ============================ SUMARIO ============================ -->
-    <section class="sumario">
-      <h2>O que você vai encontrar aqui</h2>
-      <p>
-        Este guia mostra o CarePed do começo ao fim: como deixar o aplicativo
-        instalado no seu celular, como entrar e como preencher uma ficha
-        completa. Não é preciso conhecimento técnico nenhum.
-      </p>
-      <ol>
-        <li><span class="n">1</span> O que é o CarePed</li>
-        <li><span class="n">2</span> Instalar no celular</li>
-        <li><span class="n">3</span> Usar no computador</li>
-        <li><span class="n">4</span> Entrar na sua conta</li>
-        <li><span class="n">5</span> As três áreas do aplicativo</li>
-        <li><span class="n">6</span> Criar o primeiro paciente</li>
-        <li><span class="n">7</span> Preencher a ficha</li>
-        <li><span class="n">8</span> Respostas padrão: o recurso que mais poupa tempo</li>
-        <li><span class="n">9</span> Escalas clínicas</li>
-        <li><span class="n">10</span> Calculadoras</li>
-        <li><span class="n">11</span> Diagnósticos e intervenções</li>
-        <li><span class="n">12</span> Gerar a evolução</li>
-        <li><span class="n">13</span> Dúvidas comuns</li>
-      </ol>
-    </section>
+    </header>
 
     <!-- ============================ 1 ============================ -->
     <section>
       <h2>1. O que é o CarePed</h2>
       <p>
-        O CarePed é a versão digital do instrumento de coleta de dados de
-        enfermagem em pediatria, a mesma ficha que você preenche no papel. Ele
-        tem as mesmas perguntas, na mesma ordem, organizadas por necessidade
-        humana básica.
+        O CarePed é uma ficha digital para registrar a avaliação de enfermagem de
+        pacientes pediátricos. Você abre uma ficha por paciente, responde as
+        perguntas de cada seção e, no fim, o aplicativo monta o texto da evolução
+        a partir do que foi registrado.
       </p>
-      <p>O que ele faz além do papel:</p>
-      <ul>
+      <p>A ficha tem 24 seções, nesta ordem:</p>
+      <ol>
         <li>
-          <strong>Guarda as fichas.</strong> Cada paciente fica salvo na sua
-          conta e pode ser aberto de novo quando quiser, de qualquer aparelho.
+          <strong>Identificação e histórico.</strong> Iniciais do nome, leito,
+          idade, sexo, motivo do internamento e antecedentes.
         </li>
         <li>
-          <strong>Repete o que não muda.</strong> Você configura uma vez as
-          respostas que usa sempre e aplica todas de uma vez em cada paciente
-          novo.
+          <strong>As necessidades do paciente.</strong> Um grupo de perguntas por
+          necessidade: oxigenação, nutrição, eliminações, sono e repouso, higiene,
+          integridade da pele, segurança, e assim por diante.
         </li>
         <li>
-          <strong>Calcula sozinho.</strong> As escalas somam a pontuação e
-          mostram a faixa de risco. O IMC sai do peso e da estatura.
+          <strong>Sinais vitais e antropometria.</strong> Pressão, frequências,
+          temperatura, peso, estatura e o IMC, que o aplicativo calcula sozinho.
         </li>
         <li>
-          <strong>Escreve a evolução.</strong> A partir do que você marcou, o
-          aplicativo monta o texto da evolução, na ordem do instrumento, para
-          você revisar em vez de escrever do zero.
+          <strong>Escalas, plano de cuidado e evolução.</strong> As escalas que o
+          seu serviço usa, os diagnósticos com as intervenções e, por último, o
+          texto da evolução.
         </li>
-      </ul>
+      </ol>
+      <p>
+        Nenhum campo é obrigatório. Você preenche o que se aplica ao paciente e
+        deixa o resto em branco.
+      </p>
+      <p>
+        Quase toda seção termina com um campo <strong>Observações</strong>, em
+        texto livre, para o achado que não cabe em nenhuma opção. O que você
+        escreve ali entra na evolução junto com a seção.
+      </p>
       <div class="nota">
-        <strong>Não é preciso instalar nada de loja de aplicativos.</strong>
-        O CarePed abre no navegador, mas pode ficar com ícone na tela inicial,
-        igual a um aplicativo comum. É o que a próxima seção ensina.
+        <strong>Não é preciso baixar nada de loja de aplicativos.</strong>
+        O CarePed abre no navegador, mas pode ficar com ícone na tela inicial do
+        celular, igual a um aplicativo comum. É o que a próxima seção ensina.
       </div>
     </section>
 
@@ -307,134 +270,85 @@
     <section>
       <h2>2. Instalar no celular</h2>
       <p>
-        Instalar deixa o CarePed com ícone próprio na tela inicial e faz ele
-        abrir em tela cheia, sem a barra de endereço do navegador. É opcional:
-        o aplicativo funciona mesmo sem instalar. Mas instalado fica bem mais
-        prático no dia a dia, porque você não precisa digitar o endereço de
-        novo a cada plantão.
+        Instalar é opcional: o aplicativo funciona só abrindo o endereço. Mas
+        instalado ele ganha ícone próprio, abre em tela cheia e você não precisa
+        digitar o endereço a cada plantão.
       </p>
 
       <h3>No Android (Google Chrome)</h3>
       <ol>
-        <li>Abra o Chrome e acesse <code>careped.vercel.app</code>.</li>
-        <li>
-          Toque nos <strong>três pontinhos</strong> no canto superior direito.
-        </li>
+        <li>Abra o Chrome em <code>careped.vercel.app</code>.</li>
+        <li>Toque nos <strong>três pontinhos</strong>, no canto superior direito.</li>
         <li>
           Toque em <strong>Instalar aplicativo</strong> ou
-          <strong>Adicionar à tela inicial</strong>. O nome varia conforme a
-          versão do Chrome.
+          <strong>Adicionar à tela inicial</strong>, conforme a versão, e confirme.
         </li>
-        <li>Confirme tocando em <strong>Instalar</strong>.</li>
       </ol>
       <p>
-        Às vezes o próprio Chrome mostra sozinho uma faixa na parte de baixo da
-        tela oferecendo a instalação. Se aparecer, é só tocar nela.
+        Se o Chrome mostrar sozinho uma faixa oferecendo a instalação, é só tocar
+        nela.
       </p>
 
       <h3>No iPhone (Safari)</h3>
-      <div class="atencao">
-        <strong>No iPhone, precisa ser pelo Safari.</strong>
-        O Chrome no iPhone não oferece a opção de instalar. Se você costuma usar
-        outro navegador, abra o endereço no Safari só para fazer a instalação.
-      </div>
       <ol>
-        <li>Abra o Safari e acesse <code>careped.vercel.app</code>.</li>
+        <li>Abra o <strong>Safari</strong> em <code>careped.vercel.app</code>.</li>
         <li>
-          Toque no botão de <strong>compartilhar</strong>, o quadradinho com
-          uma seta para cima, na barra de baixo.
+          Toque no botão de <strong>compartilhar</strong>, o quadradinho com uma
+          seta para cima, na barra de baixo.
         </li>
         <li>
-          Deslize a lista para baixo e toque em
-          <strong>Adicionar à Tela de Início</strong>.
+          Deslize a lista e toque em <strong>Adicionar à Tela de Início</strong>,
+          depois em <strong>Adicionar</strong>.
         </li>
-        <li>Toque em <strong>Adicionar</strong>, no canto superior direito.</li>
       </ol>
+      <div class="atencao">
+        <strong>No iPhone precisa ser pelo Safari.</strong>
+        O Chrome no iPhone não oferece a opção de instalar.
+      </div>
+
+      <h3>No computador</h3>
       <p>
-        Pronto. O ícone do CarePed aparece junto com os seus outros
-        aplicativos, e abrindo por ele o aplicativo ocupa a tela inteira.
+        É o mesmo aplicativo e a mesma conta: abra o endereço no navegador e entre
+        com o seu login. O que você registrou no celular aparece lá, e o contrário
+        também. No Chrome e no Edge aparece um ícone de instalação do lado direito
+        da barra de endereço, que abre o CarePed em janela própria.
       </p>
     </section>
 
     <!-- ============================ 3 ============================ -->
     <section>
-      <h2>3. Usar no computador</h2>
+      <h2>3. Entrar e achar as coisas</h2>
       <p>
-        É o mesmo aplicativo e a mesma conta. Abra
-        <code>careped.vercel.app</code> no navegador do computador e entre com o
-        seu login. Tudo que você registrou no celular aparece lá, e o contrário
-        também.
-      </p>
-      <p>
-        No computador a tela fica mais larga e mostra mais campos lado a lado,
-        o que ajuda nas seções longas. Muitos enfermeiros preferem registrar no
-        celular à beira do leito e revisar a evolução no computador do posto.
-      </p>
-      <div class="nota">
-        <strong>Dá para instalar no computador também.</strong>
-        No Chrome ou no Edge, aparece um ícone de instalação do lado direito da
-        barra de endereço. Clicando nele, o CarePed abre em janela própria.
-      </div>
-    </section>
-
-    <!-- ============================ 4 ============================ -->
-    <section>
-      <h2>4. Entrar na sua conta</h2>
-      <p>
-        Cada enfermeiro tem a própria conta, e cada um vê apenas os seus
-        pacientes. Ninguém enxerga as fichas de outra pessoa.
-      </p>
-      <ol>
-        <li>Abra o CarePed. A primeira tela é a de entrada.</li>
-        <li>
-          Escolha entrar com <strong>Google</strong>, com <strong>Apple</strong>
-          ou digitando o seu <strong>e-mail</strong>.
-        </li>
-        <li>
-          Se escolher e-mail, você recebe uma mensagem com um
-          <strong>código de seis números</strong>. Digite o código na tela.
-        </li>
-      </ol>
-      <p>
-        Na primeira vez a conta é criada automaticamente. Nas próximas, basta
-        repetir o mesmo caminho. Se o aplicativo estiver instalado, em geral ele
-        já abre com você conectado.
+        Cada enfermeiro tem a própria conta e vê apenas os seus pacientes. Na tela
+        de entrada, escolha <strong>Google</strong>, <strong>Apple</strong> ou o
+        seu <strong>e-mail</strong>. Com e-mail, você recebe um
+        <strong>código de seis números</strong> para digitar na tela. Na primeira
+        vez a conta é criada automaticamente.
       </p>
       <div class="atencao">
         <strong>Não achou o e-mail com o código?</strong>
-        Verifique a caixa de spam ou lixo eletrônico. A mensagem chega em alguns
-        segundos e tem o assunto começando com o próprio código.
+        Veja a caixa de spam. Se não chegar, peça um código novo na tela de entrada.
       </div>
-    </section>
-
-    <!-- ============================ 5 ============================ -->
-    <section>
-      <h2>5. As três áreas do aplicativo</h2>
-      <p>
-        No alto da tela, do lado do logo, existem três botões. Eles são o menu
-        principal e levam para as três áreas do CarePed.
-      </p>
 
       <div class="passo">
         <div class="texto">
-          <h3 style="margin-top: 0">Pacientes</h3>
+          <h3 style="margin-top: 0">As três áreas, no topo da tela</h3>
           <p>
-            A lista de todos os seus pacientes, com nome, leito e prontuário. É
-            por aqui que você cria uma ficha nova e abre uma ficha existente.
-            Em cima há uma busca, útil quando a lista cresce: dá para procurar
-            por nome, leito ou número do prontuário.
+            <strong>Pacientes.</strong> A lista das suas fichas, com busca por
+            iniciais ou leito. É daqui que você cria e abre fichas.
           </p>
-          <h3>Calculadoras</h3>
           <p>
-            Ferramentas de apoio rápido, que não ficam presas a nenhum paciente.
-            Serve para consultar uma escala ou calcular uma superfície corporal
-            sem precisar abrir uma ficha. Nada do que você digita aqui é salvo.
+            <strong>Calculadoras.</strong> Consulta rápida de escalas e de
+            superfície corporal, sem abrir nenhum paciente. Nada do que você
+            digita aqui é salvo.
           </p>
-          <h3>Padrões</h3>
           <p>
-            Onde você configura as respostas que repete em toda ficha. É o
-            recurso que mais economiza tempo, e tem uma seção só sobre ele mais
-            adiante.
+            <strong>Padrões.</strong> Onde você configura as respostas que repete
+            em toda ficha, explicado na seção 5.
+          </p>
+          <p>
+            Na ponta direita fica a sua inicial ou foto, com as configurações da
+            conta e a opção de sair.
           </p>
         </div>
         <figure>
@@ -442,80 +356,30 @@
           <figcaption>A área de Pacientes, com a busca e a lista.</figcaption>
         </figure>
       </div>
-
-      <p>
-        Na ponta direita do topo fica a sua foto ou inicial. Tocando nela você
-        acessa as configurações da sua conta e a opção de sair.
-      </p>
     </section>
 
-    <!-- ============================ 6 ============================ -->
+    <!-- ============================ 4 ============================ -->
     <section>
-      <h2>6. Criar o primeiro paciente</h2>
+      <h2>4. Criar um paciente e preencher a ficha</h2>
 
       <div class="passo">
         <div class="texto">
           <ol>
-            <li>Vá em <strong>Pacientes</strong>.</li>
+            <li>Em <strong>Pacientes</strong>, toque em <strong>Novo paciente</strong>.</li>
             <li>
-              Toque em <strong>Novo paciente</strong>. Se a lista ainda estiver
-              vazia, o botão aparece no meio da tela, escrito
-              <strong>Criar paciente</strong>.
+              A ficha abre na primeira seção, a <strong>Identificação</strong>.
+              Preencha o que tiver no momento.
             </li>
             <li>
-              A ficha abre direto na primeira seção, que é a
-              <strong>Identificação</strong>.
-            </li>
-            <li>
-              Preencha nome, leito, prontuário, data de nascimento, idade e
-              sexo. Nenhum campo é obrigatório: você pode preencher o que tiver
-              no momento e completar depois.
+              Siga com <strong>Próximo</strong> e <strong>Anterior</strong>, na
+              barra de baixo. A barra fina embaixo do nome mostra o quanto você já
+              percorreu.
             </li>
           </ol>
           <p>
-            Assim que você digita o nome, ele passa a aparecer no alto da tela e
-            também na lista de pacientes.
-          </p>
-        </div>
-        <figure>
-          <img
-            src="imagens/02-ficha-identificacao.jpg"
-            alt="Ficha na seção de identificação"
-          />
-          <figcaption>Primeira seção da ficha, a identificação.</figcaption>
-        </figure>
-      </div>
-
-      <div class="nota">
-        <strong>Você não precisa salvar.</strong>
-        O CarePed salva sozinho, alguns instantes depois de cada alteração. No
-        alto da tela aparece <em>Salvando</em> e, logo em seguida,
-        <em>Salvo</em>. Pode fechar o aplicativo a qualquer momento: o que foi
-        escrito fica guardado.
-      </div>
-    </section>
-
-    <!-- ============================ 7 ============================ -->
-    <section>
-      <h2>7. Preencher a ficha</h2>
-      <p>
-        A ficha tem 22 seções, as mesmas do instrumento em papel. Em vez de
-        mostrar tudo de uma vez, o CarePed apresenta uma seção por tela.
-      </p>
-
-      <div class="passo">
-        <div class="texto">
-          <h3 style="margin-top: 0">Andar pela ficha</h3>
-          <p>
-            Use <strong>Próximo</strong> e <strong>Anterior</strong>, na barra
-            de baixo, para seguir na ordem. A barra fina embaixo do nome mostra
-            o quanto você já percorreu.
-          </p>
-          <p>
             Para pular direto para uma seção, toque em
-            <strong>Todas as seções</strong>. Abre uma lista com as 22, e as que
-            já têm alguma resposta aparecem com um sinal de confirmação. Isso
-            ajuda a ver de relance o que falta.
+            <strong>Todas as seções</strong>: abre a lista das 24, e as que já têm
+            alguma resposta aparecem com um sinal de confirmação.
           </p>
         </div>
         <figure>
@@ -527,14 +391,11 @@
       <div class="passo">
         <div class="texto">
           <h3 style="margin-top: 0">Os tipos de resposta</h3>
-          <p>
-            <strong>Campos de escrever.</strong> Toque e digite normalmente.
-          </p>
+          <p><strong>Campos de escrever.</strong> Toque e digite.</p>
           <p>
             <strong>Opções em botão.</strong> Toque para marcar. Em algumas
-            perguntas você marca só uma opção; em outras, quantas quiser. As
-            marcadas ficam coloridas, como na imagem ao lado. Tocando de novo,
-            desmarca.
+            perguntas vale só uma opção, em outras quantas você quiser. As
+            marcadas ficam coloridas, como na imagem. Tocando de novo, desmarca.
           </p>
           <p>
             <strong>Datas.</strong> Toque no campo e escolha no calendário do
@@ -551,40 +412,34 @@
       </div>
 
       <div class="nota">
-        <strong>Não precisa preencher tudo.</strong>
-        Deixe em branco o que não se aplica ao paciente. Na hora de gerar a
-        evolução, as seções sem nada marcado simplesmente não aparecem no texto.
+        <strong>Você não precisa salvar.</strong>
+        O CarePed salva sozinho alguns instantes depois de cada alteração: no alto
+        da tela aparece <em>Salvando</em> e logo em seguida <em>Salvo</em>. Pode
+        fechar o aplicativo a qualquer momento.
       </div>
     </section>
 
-    <!-- ============================ 8 ============================ -->
+    <!-- ============================ 5 ============================ -->
     <section>
-      <h2>8. Respostas padrão</h2>
+      <h2>5. Respostas padrão</h2>
       <p>
-        Esta é a parte que mais economiza tempo, e vale entender bem.
-      </p>
-      <p>
-        Boa parte do instrumento se repete de um paciente para outro. A rotina
-        de higiene da unidade, o padrão de um exame físico sem alterações, as
-        respostas que na prática são quase sempre as mesmas. Em vez de marcar
-        tudo de novo a cada ficha, você configura uma vez e aplica.
+        Boa parte das respostas se repete de um paciente para outro: a rotina da
+        unidade, o exame físico sem alterações, o que na prática é quase sempre
+        igual. Em vez de marcar tudo de novo a cada ficha, você configura uma vez
+        e aplica.
       </p>
 
       <div class="passo">
         <div class="texto">
-          <h3 style="margin-top: 0">Como configurar</h3>
           <ol>
             <li>Vá em <strong>Padrões</strong>, no topo da tela.</li>
+            <li>Percorra as seções e marque as respostas que você costuma usar.</li>
+            <li>Pronto, também salva sozinho. Para começar do zero, use <strong>Limpar</strong>.</li>
             <li>
-              Percorra as seções e marque as respostas que você costuma usar.
-            </li>
-            <li>
-              Pronto. Também salva sozinho, não existe botão de confirmar.
+              Na ficha de um paciente, toque no botão de estrelinhas ao lado do
+              nome, o <strong>Aplicar padrões</strong>.
             </li>
           </ol>
-          <p>
-            Para começar do zero, use <strong>Limpar</strong>, no alto da tela.
-          </p>
         </div>
         <figure>
           <img src="imagens/05-respostas-padrao.jpg" alt="Tela de respostas padrão" />
@@ -592,83 +447,43 @@
         </figure>
       </div>
 
-      <h3>Como usar em um paciente</h3>
-      <p>
-        Abra a ficha e toque no botão com o ícone de estrelinhas, ao lado do
-        nome do paciente, que é o <strong>Aplicar padrões</strong>. O CarePed
-        preenche de uma vez só tudo que você configurou, e avisa quantos campos
-        foram preenchidos.
-      </p>
-
       <div class="atencao">
         <strong>Aplicar padrões nunca apaga o que você já escreveu.</strong>
-        Só os campos ainda vazios são preenchidos. Então pode aplicar a qualquer
-        momento, inclusive no meio do preenchimento, sem medo de perder alguma
-        resposta que você já tinha dado.
+        Só os campos ainda vazios são preenchidos, então pode aplicar a qualquer
+        momento, inclusive no meio do preenchimento.
       </div>
 
-      <h3>Por que algumas seções não aparecem em Padrões</h3>
       <p>
-        Você vai notar que a tela de Padrões não mostra a identificação, o
-        motivo do internamento, os sinais vitais e a antropometria. Isso é
-        proposital.
-      </p>
-      <p>
-        Esses dados mudam a cada paciente e a cada aferição. Um peso ou uma
-        pressão salvos como padrão seriam copiados para a ficha seguinte e
-        virariam registro clínico errado. Pelo mesmo motivo, as escalas e o
-        plano de cuidado também ficam de fora: são avaliação daquele paciente
-        específico, naquele momento.
-      </p>
-      <p>
-        Das 22 seções da ficha, 16 aceitam resposta padrão, o que dá 91 dos 118
-        campos.
+        A tela de Padrões não mostra a identificação, o motivo do internamento, os
+        sinais vitais e a antropometria, e isso é proposital: esses dados mudam a
+        cada paciente e a cada aferição, e um peso ou uma pressão salvos como
+        padrão seriam copiados para a ficha seguinte, virando registro errado.
+        Pelo mesmo motivo as escalas e o plano de cuidado também ficam de fora.
+        Das 24 seções, 18 aceitam resposta padrão, o que dá 141 dos 188 campos.
       </p>
     </section>
 
-    <!-- ============================ 9 ============================ -->
+    <!-- ============================ 6 ============================ -->
     <section>
-      <h2>9. Escalas clínicas</h2>
+      <h2>6. Escalas e calculadoras</h2>
       <p>
-        O CarePed traz oito escalas: PEWS, Glasgow pediátrica, RASS, Humpty
-        Dumpty, Morse, Braden, Fugulin e a escala visual analógica de dor.
-      </p>
-      <p>
-        Você aplica só as que o seu serviço usa para aquele paciente. Nenhuma
-        vem marcada por padrão.
+        São oito escalas: PEWS, Glasgow pediátrica, RASS, Humpty Dumpty, Morse,
+        Braden, Fugulin e a escala visual analógica de dor. Nenhuma vem marcada:
+        você aplica só as que o seu serviço usa para aquele paciente.
       </p>
 
       <div class="passo">
         <div class="texto">
           <ol>
             <li>Na ficha, vá até a seção <strong>Escalas</strong>.</li>
-            <li>Toque em <strong>Adicionar escala</strong>.</li>
-            <li>Escolha a escala na lista.</li>
+            <li>Toque em <strong>Adicionar escala</strong> e escolha na lista.</li>
             <li>Marque a opção correspondente em cada item.</li>
           </ol>
           <p>
-            Para tirar uma escala aplicada, toque no <strong>x</strong> ao lado
-            do nome dela.
-          </p>
-        </div>
-        <figure>
-          <img src="imagens/06-escolher-escala.jpg" alt="Lista de escalas" />
-          <figcaption>As oito escalas disponíveis.</figcaption>
-        </figure>
-      </div>
-
-      <div class="passo">
-        <div class="texto">
-          <h3 style="margin-top: 0">A pontuação é automática</h3>
-          <p>
-            Conforme você marca os itens, o total aparece no canto direito do
-            nome da escala, junto com a faixa de risco correspondente e a
-            conduta sugerida por ela.
-          </p>
-          <p>
-            Você não precisa somar nada. O julgamento de cada item continua
-            sendo seu; o aplicativo só faz a conta e mostra em qual faixa o
-            resultado cai.
+            Conforme você marca, o total aparece ao lado do nome da escala, com a
+            faixa de risco e a conduta sugerida. Você não soma nada: o julgamento
+            de cada item continua sendo seu, o aplicativo só faz a conta. Para
+            tirar uma escala, toque no <strong>x</strong> ao lado do nome.
           </p>
         </div>
         <figure>
@@ -680,46 +495,20 @@
         </figure>
       </div>
 
-      <div class="nota">
-        <strong>As escalas entram na evolução.</strong>
-        Toda escala aplicada aparece no texto gerado, com a pontuação, a faixa
-        de risco e a conduta.
-      </div>
-    </section>
-
-    <!-- ============================ 10 ============================ -->
-    <section>
-      <h2>10. Calculadoras</h2>
-
-      <h3>IMC, dentro da ficha</h3>
-      <p>
-        Na seção de sinais vitais e antropometria, o campo do
-        <strong>IMC</strong> é preenchido sozinho assim que você informa o peso
-        e a estatura. Ele aparece em cinza porque não é para digitar: é
-        resultado de conta.
-      </p>
-      <p>
-        O valor é recalculado toda vez que o peso ou a estatura muda, então ele
-        nunca fica desatualizado em relação ao que está registrado na ficha.
-      </p>
-
       <div class="passo">
         <div class="texto">
-          <h3 style="margin-top: 0">Superfície corporal</h3>
+          <h3 style="margin-top: 0">IMC e superfície corporal</h3>
           <p>
-            Fica na área <strong>Calculadoras</strong>, na aba
-            <strong>Superfície corporal</strong>. Digite peso e altura e o
-            resultado aparece na hora, pela fórmula de Mosteller, que é a mais
-            usada.
+            O <strong>IMC</strong> fica na seção de sinais vitais e antropometria
+            e é preenchido sozinho assim que você informa peso e estatura. Ele
+            aparece em cinza porque não é para digitar, e é recalculado a cada
+            mudança.
           </p>
           <p>
-            Logo abaixo há uma tabela com as outras cinco fórmulas, caso o seu
-            serviço use outra. O botão <strong>Copiar</strong> leva o valor para
-            a área de transferência.
-          </p>
-          <p>
-            Esta tela é só de consulta: o que você digita aqui não é salvo em
-            nenhuma ficha.
+            A <strong>superfície corporal</strong> fica na área
+            <strong>Calculadoras</strong>: digite peso e altura e o resultado sai
+            na hora pela fórmula de Mosteller, com as outras cinco fórmulas na
+            tabela abaixo. É tela de consulta, nada dela é salvo na ficha.
           </p>
         </div>
         <figure>
@@ -730,64 +519,38 @@
           <figcaption>Superfície corporal, com resultado imediato.</figcaption>
         </figure>
       </div>
-
-      <p>
-        Na aba <strong>Escalas</strong> dessa mesma área você consulta as oito
-        escalas sem abrir um paciente, útil para tirar uma dúvida rápida sobre
-        pontuação ou faixa.
-      </p>
     </section>
 
-    <!-- ============================ 11 ============================ -->
+    <!-- ============================ 7 ============================ -->
     <section>
-      <h2>11. Diagnósticos e intervenções</h2>
+      <h2>7. Diagnósticos e intervenções</h2>
       <p>
-        Na seção <strong>Diagnósticos e intervenções</strong> você registra o
-        plano de cuidado, com diagnósticos da NANDA-I e as intervenções de cada
-        um.
+        Nesta seção você registra o plano de cuidado, com diagnósticos da NANDA-I
+        e as intervenções de cada um.
       </p>
 
       <div class="passo">
         <div class="texto">
           <ol>
-            <li>Toque em <strong>Adicionar diagnóstico</strong>.</li>
             <li>
-              Toque em <strong>Escolher diagnóstico de enfermagem</strong>. Abre
-              a lista completa, organizada por domínio.
+              Toque em <strong>Adicionar diagnóstico</strong>, depois em
+              <strong>Escolher diagnóstico de enfermagem</strong>.
             </li>
             <li>
-              Use a busca no alto para encontrar mais rápido. Se o diagnóstico
-              que você quer não estiver na lista, escreva no campo
+              Use a busca no alto da lista. Se o diagnóstico que você quer não
+              estiver lá, escreva no campo
               <em>Ou escreva um diagnóstico próprio</em> e toque em
               <strong>Usar</strong>.
             </li>
+            <li>
+              Aparecem as intervenções sugeridas para aquele domínio. Toque no
+              <strong>+</strong> para incluir.
+            </li>
+            <li>
+              Cada intervenção incluída ganha um seletor de
+              <strong>aprazamento</strong>, para escolher a frequência.
+            </li>
           </ol>
-        </div>
-        <figure>
-          <img
-            src="imagens/09-diagnosticos-nanda.jpg"
-            alt="Lista de diagnósticos NANDA-I"
-          />
-          <figcaption>Diagnósticos organizados por domínio, com busca.</figcaption>
-        </figure>
-      </div>
-
-      <div class="passo">
-        <div class="texto">
-          <h3 style="margin-top: 0">Intervenções e aprazamento</h3>
-          <p>
-            Escolhido o diagnóstico, aparecem as intervenções sugeridas para
-            aquele domínio. Toque no <strong>+</strong> para incluir.
-          </p>
-          <p>
-            Cada intervenção incluída ganha um seletor de
-            <strong>aprazamento</strong>, onde você escolhe a frequência: de 2
-            em 2 horas, de 6 em 6, se necessário, e assim por diante.
-          </p>
-          <p>
-            Para registrar mais de um diagnóstico, toque de novo em
-            <strong>Adicionar diagnóstico</strong>.
-          </p>
         </div>
         <figure>
           <img
@@ -799,14 +562,9 @@
       </div>
     </section>
 
-    <!-- ============================ 12 ============================ -->
+    <!-- ============================ 8 ============================ -->
     <section>
-      <h2>12. Gerar a evolução</h2>
-      <p>
-        A última etapa é a que mais poupa trabalho: em vez de escrever a
-        evolução do zero, o CarePed monta o texto a partir do que você já
-        marcou na ficha.
-      </p>
+      <h2>8. Gerar a evolução</h2>
 
       <div class="passo">
         <div class="texto">
@@ -814,14 +572,20 @@
             <li>Vá até a seção <strong>Evolução</strong>.</li>
             <li>Toque em <strong>Gerar evolução</strong>.</li>
             <li>
-              O texto aparece no campo abaixo. <strong>Leia e ajuste</strong>: é
-              um rascunho a partir dos dados, não um documento final.
+              O texto aparece no campo abaixo. <strong>Leia e ajuste</strong>: é um
+              rascunho a partir dos dados, não um documento final.
             </li>
             <li>
-              Toque em <strong>Copiar evolução</strong> para colar no
-              prontuário do serviço.
+              Toque em <strong>Copiar evolução</strong> para colar no prontuário do
+              serviço.
             </li>
           </ol>
+          <p>
+            O texto abre com um parágrafo de identificação e histórico, segue com
+            uma linha por necessidade na ordem da ficha, põe sinais vitais e
+            antropometria por último e depois, em blocos separados, as escalas e o
+            plano de cuidado. O que ficou em branco não aparece.
+          </p>
         </div>
         <figure>
           <img src="imagens/11-evolucao-gerada.jpg" alt="Evolução gerada" />
@@ -829,36 +593,17 @@
         </figure>
       </div>
 
-      <h3>Como o texto é organizado</h3>
-      <p>O texto segue sempre a mesma ordem:</p>
-      <ol>
-        <li>
-          Um parágrafo de abertura com identificação, histórico e motivo do
-          internamento.
-        </li>
-        <li>
-          Uma linha por necessidade, na ordem do instrumento, com o que foi
-          marcado em cada uma.
-        </li>
-        <li>Sinais vitais e antropometria sempre por último.</li>
-        <li>Depois, em blocos separados, as escalas e o plano de cuidado.</li>
-      </ol>
-      <p>
-        Necessidades sem nada marcado não aparecem, então o texto fica do
-        tamanho do que foi realmente avaliado.
-      </p>
-
       <div class="atencao">
         <strong>Gerar de novo substitui o texto.</strong>
-        Se você já ajustou a evolução à mão e tocar em Gerar evolução outra vez,
-        o aplicativo pergunta antes de substituir. Se você continuou preenchendo
-        a ficha e quer o texto atualizado, gere de novo e refaça os ajustes.
+        Se você já tinha ajustado a evolução à mão, o aplicativo pergunta antes de
+        substituir. Preencheu mais a ficha e quer o texto atualizado? Gere de novo
+        e refaça os ajustes.
       </div>
     </section>
 
-    <!-- ============================ 13 ============================ -->
+    <!-- ============================ 9 ============================ -->
     <section>
-      <h2>13. Dúvidas comuns</h2>
+      <h2>9. Dúvidas comuns</h2>
 
       <table>
         <tr>
@@ -868,15 +613,15 @@
         <tr>
           <td>Preciso salvar antes de sair?</td>
           <td>
-            Não. O CarePed salva sozinho. Espere o aviso <em>Salvo</em> aparecer
-            no alto da tela antes de fechar.
+            Não. Espere o aviso <em>Salvo</em> aparecer no alto da tela antes de
+            fechar.
           </td>
         </tr>
         <tr>
           <td>Fiquei sem internet no meio do preenchimento.</td>
           <td>
             O que já foi salvo está guardado, mas o que você digitar sem conexão
-            não é registrado. Reconecte e confira a última seção que preencheu.
+            não é registrado. Reconecte e confira a última seção.
           </td>
         </tr>
         <tr>
@@ -886,48 +631,33 @@
         <tr>
           <td>Apaguei um paciente sem querer.</td>
           <td>
-            A remoção é definitiva e não tem como desfazer. Por isso o
-            aplicativo pede confirmação antes.
-          </td>
-        </tr>
-        <tr>
-          <td>Quero usar no celular e no computador.</td>
-          <td>
-            Pode. É a mesma conta e as mesmas fichas, basta entrar com o mesmo
-            login.
+            A remoção é definitiva. Por isso o aplicativo pede confirmação antes.
           </td>
         </tr>
         <tr>
           <td>O IMC não aparece.</td>
-          <td>Preencha o peso e a estatura. Ele é calculado a partir dos dois.</td>
+          <td>Preencha o peso e a estatura: ele é calculado a partir dos dois.</td>
         </tr>
         <tr>
           <td>Apliquei os padrões e quase nada foi preenchido.</td>
           <td>
-            Só entram campos vazios e que você configurou em Padrões. Revise a
-            tela de Padrões para ver o que está marcado lá.
+            Só entram campos vazios e que você configurou. Revise a tela de
+            Padrões.
           </td>
         </tr>
         <tr>
           <td>A evolução saiu curta demais.</td>
           <td>
-            Ela só inclui o que foi marcado. Volte às seções que faltam,
-            preencha e gere de novo.
-          </td>
-        </tr>
-        <tr>
-          <td>Não recebi o código por e-mail.</td>
-          <td>
-            Veja a caixa de spam. Se não chegar, peça um código novo na tela de
-            entrada.
+            Ela só inclui o que foi marcado. Volte às seções que faltam, preencha e
+            gere de novo.
           </td>
         </tr>
       </table>
 
       <div class="nota">
         <strong>Encontrou algum problema ou tem uma sugestão?</strong>
-        Anote o que aconteceu e em qual tela, e avise o responsável pelo
-        projeto. Relatos de uso real são o que orienta as próximas melhorias.
+        Anote o que aconteceu e em qual tela, e avise o responsável pelo projeto.
+        Relatos de uso real são o que orienta as próximas melhorias.
       </div>
     </section>
   </body>
