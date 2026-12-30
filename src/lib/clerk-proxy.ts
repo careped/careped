@@ -47,9 +47,17 @@ export const clerkProxy = createMiddleware({ type: "request" }).server(
     // ponytail: le o corpo inteiro em vez de repassar o stream, que se perde
     // neste runtime. As respostas do Clerk sao pequenas; o maior e o proprio
     // clerk-js, com ~330 KB.
+    // O fetch ja descomprimiu o corpo, entao repassar o content-encoding do
+    // Clerk faz o cliente tentar descomprimir texto puro e descartar tudo. O
+    // mesmo vale para os tamanhos, que mudam com a descompressao.
+    const resposta = new Headers(acima.headers);
+    for (const h of ["content-encoding", "content-length", "transfer-encoding"]) {
+      resposta.delete(h);
+    }
+
     return new Response(await acima.arrayBuffer(), {
       status: acima.status,
-      headers: acima.headers,
+      headers: resposta,
     });
   },
 );
