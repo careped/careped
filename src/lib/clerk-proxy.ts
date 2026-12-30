@@ -34,13 +34,22 @@ export const clerkProxy = createMiddleware({ type: "request" }).server(
       request.headers.get("x-forwarded-for")?.split(",")[0]?.trim();
     if (ip) cabecalhos.set("X-Forwarded-For", ip);
 
-    return fetch(destino, {
+    const acima = await fetch(destino, {
       method: request.method,
       headers: cabecalhos,
-      body: request.method === "GET" || request.method === "HEAD" ? undefined : request.body,
+      body:
+        request.method === "GET" || request.method === "HEAD"
+          ? undefined
+          : await request.arrayBuffer(),
       redirect: "manual",
-      // @ts-expect-error duplex é exigido por streams no undici e não está nos tipos
-      duplex: "half",
+    });
+
+    // ponytail: le o corpo inteiro em vez de repassar o stream, que se perde
+    // neste runtime. As respostas do Clerk sao pequenas; o maior e o proprio
+    // clerk-js, com ~330 KB.
+    return new Response(await acima.arrayBuffer(), {
+      status: acima.status,
+      headers: acima.headers,
     });
   },
 );
