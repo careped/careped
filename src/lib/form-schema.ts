@@ -91,7 +91,15 @@ export const FORM_SECTIONS: FormSection[] = [
       { key: "raca", label: "Raça", type: "text", width: "third" },
       { key: "escolaridade", label: "Escolaridade", type: "text", width: "half" },
       { key: "procedencia", label: "Procedência", type: "text", width: "half" },
-      { key: "responsavel_nome", label: "Nome do responsável", type: "text", width: "half" },
+      {
+        key: "responsavel_nome",
+        label: "Iniciais do responsável",
+        type: "text",
+        width: "half",
+        placeholder: "Ex.: A. C. S.",
+        // O nome do responsável identifica a criança tão bem quanto o dela.
+        transform: "iniciais",
+      },
       {
         key: "responsavel_escolaridade",
         label: "Escolaridade do responsável",
