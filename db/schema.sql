@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS user_defaults (
 -- Migracao (dez/2026): troca da instancia do Clerk de desenvolvimento para
 -- producao. Os identificadores de usuario sao emitidos pelo provedor e mudam
 -- junto com a instancia, o que deixaria as fichas orfas. Esta tabela guarda o
--- id antigo de cada pessoa por e-mail; a aplicacao reassocia as fichas no
+-- id antigo de cada pessoa por e-mail, e a aplicacao reassocia as fichas no
 -- primeiro acesso e apaga a linha. Quando esvaziar, a tabela e o codigo que a
 -- consulta podem ser removidos.
 CREATE TABLE IF NOT EXISTS legacy_user_map (
